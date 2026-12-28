@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Kiran.Earth</title>
+    <!-- Force consistent scaling on mobile -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <style>
+        /* Prevent iOS from auto-resizing text */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /************************************************************
+         *  GENERAL PAGE STYLES
+         ************************************************************/
+        body {
+            font-family: "Times New Roman", Times, serif; /* Times New Roman for all page text */
+            margin: 20px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        /************************************************************
+         *  LOADING BAR CONTAINER
+         ************************************************************/
+        .timer-container {
+            position: relative;
+            width: 350px;
+            height: 40px;
+            margin-bottom: 30px; /* Space between timers */
+            overflow: hidden;    /* Hides fill from overflowing the container */
+            border: 2px solid #000; /* Optional: border around the bar */
+        }
+
+        /************************************************************
+         *  LOADING FILL
+         ************************************************************/
+        .loading-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            transition: width 0.5s ease-in;
+        }
+        .loading-fill.start {
+            width: 100%;
+        }
+
+        /* Red Fill */
+        #red-fill {
+            background-color: #d12525;
+        }
+        /* Blue Fill */
+        #blue-fill {
+            background-color: #7cc0ff;
+        }
+
+        /************************************************************
+         *  COUNTDOWN TEXT
+         ************************************************************/
+        .timer-text {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            display: none; /* Hidden until transition ends */
+            align-items: center;
+            justify-content: center;
+            font-family: "Arial Black", Arial, sans-serif; /* Excluding from Times */
+            font-size: 20px;
+            color: #000;
+        }
+        .timer-text span {
+            margin: auto;
+        }
+
+        /************************************************************
+         *  EMAIL REVEAL (LETTER-BY-LETTER)
+         ************************************************************/
+        .email {
+            display: inline-block;
+            cursor: pointer;
+            text-decoration: none;
+            color: blue;
+            font-size: inherit; /* Ensure same size as surrounding text */
+        }
+        .email .letter {
+            display: inline-block;
+            position: relative;
+            width: 0.75em; /* Minimal width for most letters */
+            height: 1em;
+            vertical-align: baseline;
+        }
+        /* Wider space for @ symbols */
+        .email .letter.at {
+            width: 0.9em;
+        }
+        .email .forward,
+        .email .backward {
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: opacity 0.3s ease;
+        }
+        .email .forward {
+            opacity: 0; /* Hidden by default */
+        }
+        .email .backward {
+            opacity: 1; /* Visible by default */
+        }
+        .email:hover .forward {
+            opacity: 1;
+        }
+        .email:hover .backward {
+            opacity: 0;
+        }
+        /* Reveal letters one by one with a slight delay */
+        .email .letter:nth-child(1) .forward  { transition-delay: 0s;   }
+        .email .letter:nth-child(2) .forward  { transition-delay: 0.1s; }
+        .email .letter:nth-child(3) .forward  { transition-delay: 0.2s; }
+ 
+        .email .letter:nth-child(4) .forward  { transition-delay: 0.3s; }
+        .email .letter:nth-child(5) .forward  { transition-delay: 0.4s; }
+        .email .letter:nth-child(6) .forward  { transition-delay: 0.5s; }
+        .email .letter:nth-child(7) .forward  { transition-delay: 0.6s; }
+        .email .letter:nth-child(8) .forward  { transition-delay: 0.7s; }
+        .email .letter:nth-child(9) .forward  { transition-delay: 0.8s; }
+        .email .letter:nth-child(10) .forward { transition-delay: 0.9s; }
+        .email .letter:nth-child(11) .forward { transition-delay: 1s;   }
+        .email .letter:nth-child(12) .forward { transition-delay: 1.1s; }
+        .email .letter:nth-child(13) .forward { transition-delay: 1.2s; }
+        .email .letter:nth-child(14) .forward { transition-delay: 1.3s; }
+    </style>
+</head>
+<body>
+    <h1>Kiran.Earth</h1>
+
+<p style="margin-top: 30px;">Hi, I'm Kiran</p>
+
+    <p>I do what I can to promote a climatically stable era of human flourishing. I also like to row boats and am <a href="https://www.californiarowingclub.com/" target="_blank">training</a> for LA 2028.</p>
+
+    <p>Currently, I’m building infrastructure for precise weather modification at 
+        <a href="https://www.recastsystems.com/" target="_blank">Recast Systems</a>.
+    </p> 
+
+    <p>Recently, I've been making biodegradable reflective clouds in the stratosphere to bounce light into space and cool the Earth at 
+       <a href="https://makesunsets.com" target="_blank">Make Sunsets</a>.
+    </p>
+
+    <p>I've also helped other people with global cooling while contracting for 
+        <a href="https://www.stardustsolutions.com/" target="_blank">Stardust</a>.
+    </p>
+
+    <br><br>
+    <p>In past lives, I have worked on:</p>
+    <p>- building world-record-duration superpressure weather balloons (record attempt underway)</p>
+    <p>- using seaweed to reduce cattle methane emissions</p>
+    <p>- designing climate-adaptive methods for seaweed farming in East Africa</p>
+    <p>- re-writing nuclear power regulation for the U.S. Government</p>
+    <p>- building local electrified transportation networks</p>
+    <p>- and leveraging micro-targeting techniques for eNGO advertising</p>
+    <br><br>
+
+<!-- <p>I help run <a href="https://ksquared.vc" target="_blank">K Squared,<a/>, and write small checks.</p> -->
+
+    <p>Writing:</p>
+    <p><a href="Why We Don't Build Nuclear Anymore.html">Why We Don't Build Nuclear Anymore</a></p>
+    <br><br>
+
+    <p>Consulting:</p>
+    <p>I advise investment firms, federal agencies, and select clients on matters related to climate, energy, and geoengineering.</p>
+    <p>If you think I might know something you need to know, ask at inquiries [at] kling.us</p>
+    <br><br>
+    
+    
+    <p>I'm best reached over twitter or email, and always happy to make new friends:</p>
+    <a href="https://twitter.com/kirankling" target="_blank">@kirankling</a>
+    <br><br>
+    <!-- Reversed text by default, no mailto in HTML -->
+    <span id="email-obfuscated" class="email">
+        <span class="letter"><span class="backward">s</span><span class="forward">k</span></span>
+        <span class="letter"><span class="backward">u</span><span class="forward">i</span></span>
+        <span class="letter"><span class="backward">.</span><span class="forward">r</span></span>
+        <span class="letter"><span class="backward">g</span><span class="forward">a</span></span>
+        <span class="letter"><span class="backward">n</span><span class="forward">n</span></span>
+        <span class="letter at"><span class="backward">i</span><span class="forward">@</span></span>
+        <span class="letter"><span class="backward">l</span><span class="forward">k</span></span>
+        <span class="letter"><span class="backward">k</span><span class="forward">l</span></span>
+        <span class="letter at"><span class="backward">@</span><span class="forward">i</span></span>
+        <span class="letter"><span class="backward">n</span><span class="forward">n</span></span>
+        <span class="letter"><span class="backward">a</span><span class="forward">g</span></span>
+        <span class="letter"><span class="backward">r</span><span class="forward">.</span></span>
+        <span class="letter"><span class="backward">i</span><span class="forward">u</span></span>
+        <span class="letter"><span class="backward">k</span><span class="forward">s</span></span>
+    </span>
+
+    <p style="text-align: center; color: #ccc; font-size: 14px;">
+  — <img src="favicon-32x32.png" alt="icon" style="width: 12px; height: 12px; vertical-align: middle; opacity: 0.5;"> —
+
+    <br><br>
+
+    <!-- First Timer Title -->
+    <p>Time until 1.5&deg;C warming without intervention:</p>
+
+    <!-- First Timer (Red) -->
+    <div class="timer-container">
+        <div class="loading-fill" id="red-fill"></div>
+        <div class="timer-text" id="countdown-text">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Second Timer Title -->
+    <p>Time until the XXXIV Olympiad:</p>
+
+    <!-- Second Timer (Blue) -->
+    <div class="timer-container">
+        <div class="loading-fill" id="blue-fill"></div>
+        <div class="timer-text" id="countdown-2-text">
+            <span></span>
+        </div>
+    </div>
+
+<!-- Screensaver Overlay -->
+<div id="screensaver" style="
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  background-color: black;
+
+">
+  <div id="logo"></div>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  /*************************************************************
+   *  TIMERS & FILL BAR ANIMATION
+   *************************************************************/
+  // Animate fill bars
+  setTimeout(() => {
+    document.getElementById("red-fill").classList.add("start");
+    document.getElementById("blue-fill").classList.add("start");
+  }, 50);
+
+  // Reveal text after each bar expands
+  const redFill = document.getElementById("red-fill");
+  const blueFill = document.getElementById("blue-fill");
+  const countdownText = document.getElementById("countdown-text");
+  const countdown2Text = document.getElementById("countdown-2-text");
+
+  redFill.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "width") {
+      countdownText.style.display = "flex";
+    }
+  });
+  blueFill.addEventListener("transitionend", (e) => {
+    if (e.propertyName === "width") {
+      countdown2Text.style.display = "flex";
+    }
+  });
+
+  // Timer 1: July 21, 2029 @ 1:00 PM PST
+  var targetDate = new Date("July 21, 2029 13:00:00 GMT-0800").getTime();
+  setInterval(function() {
+    var now = new Date().getTime();
+    var distance = targetDate - now;
+    var totalDays = Math.floor(distance / (1000 * 60 * 60 * 24));
+    var years = Math.floor(totalDays / 365);
+    var days = totalDays % 365;
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    var hoursStr = (hours < 10 ? "0" : "") + hours;
+    var minsStr = (minutes < 10 ? "0" : "") + minutes;
+    var secsStr = (seconds < 10 ? "0" : "") + seconds;
+
+    countdownText.querySelector("span").textContent =
+      years + " YRS " + days + " DAYS " +
+      hoursStr + ":" + minsStr + ":" + secsStr;
+
+    if (distance < 0) {
+      countdownText.querySelector("span").textContent = "EXPIRED";
+    }
+  }, 1000);
+
+  // Timer 2: July 14, 2028 @ 0:00 AM PST
+  var targetDate2 = new Date("July 14, 2028 00:00:00 GMT-0800").getTime();
+  setInterval(function() {
+    var now2 = new Date().getTime();
+    var distance2 = targetDate2 - now2;
+    var totalDays2 = Math.floor(distance2 / (1000 * 60 * 60 * 24));
+    var years2 = Math.floor(totalDays2 / 365);
+    var days2 = totalDays2 % 365;
+    var hours2 = Math.floor((distance2 % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes2 = Math.floor((distance2 % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds2 = Math.floor((distance2 % (1000 * 60)) / 1000);
+
+    var hoursStr2 = (hours2 < 10 ? "0" : "") + hours2;
+    var minsStr2 = (minutes2 < 10 ? "0" : "") + minutes2;
+    var secsStr2 = (seconds2 < 10 ? "0" : "") + seconds2;
+
+    countdown2Text.querySelector("span").textContent =
+      years2 + " YRS " + days2 + " DAYS " +
+      hoursStr2 + ":" + minsStr2 + ":" + secsStr2;
+
+    if (distance2 < 0) {
+      countdown2Text.querySelector("span").textContent = "EXPIRED";
+    }
+  }, 1000);
+
+  /*************************************************************
+   *  HOVER-TO-REVEAL EMAIL
+   *************************************************************/
+  const realEmailHTML = `
+    <a href="mailto:kiran@kling.us" class="email">
+      <span class="letter"><span class="backward">s</span><span class="forward">k</span></span>
+      <span class="letter"><span class="backward">u</span><span class="forward">i</span></span>
+      <span class="letter"><span class="backward">.</span><span class="forward">r</span></span>
+      <span class="letter"><span class="backward">g</span><span class="forward">a</span></span>
+      <span class="letter"><span class="backward">n</span><span class="forward">n</span></span>
+      <span class="letter at"><span class="backward">i</span><span class="forward">@</span></span>
+      <span class="letter"><span class="backward">l</span><span class="forward">k</span></span>
+      <span class="letter"><span class="backward">k</span><span class="forward">l</span></span>
+      <span class="letter at"><span class="backward">@</span><span class="forward">i</span></span>
+      <span class="letter"><span class="backward">n</span><span class="forward">n</span></span>
+      <span class="letter"><span class="backward">a</span><span class="forward">g</span></span>
+      <span class="letter"><span class="backward">r</span><span class="forward">.</span></span>
+      <span class="letter"><span class="backward">i</span><span class="forward">u</span></span>
+      <span class="letter"><span class="backward">k</span><span class="forward">s</span></span>
+    </a>`;
+  const obfuscatedEmail = document.getElementById("email-obfuscated");
+  obfuscatedEmail.addEventListener("mouseover", function handleHover() {
+    const tempDiv = document.createElement("div");
+    tempDiv.innerHTML = realEmailHTML.trim();
+    this.replaceWith(tempDiv.firstChild);
+    obfuscatedEmail.removeEventListener("mouseover", handleHover);
+  });
+
+  /*************************************************************
+   *  SCREENSAVER (DVD) CODE
+   *************************************************************/
+  const screensaver = document.getElementById("screensaver");
+  const logo = document.getElementById("logo");
+
+  let posX = 100, posY = 100;
+  let velocityX = 2, velocityY = 2;
+  let animationFrame;
+  let idleTimeout;
+  const colors = ['hotpink', 'teal', 'orange', 'white'];
+
+  function changeLogoColor() {
+    // Pick a random color from the list
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    logo.style.backgroundColor = color;
+    
+    // Apply the mask using your black-on-transparent PNG.
+    logo.style.webkitMaskImage = "url('K!.png')";
+    logo.style.maskImage = "url('K!.png')";
+    logo.style.webkitMaskRepeat = 'no-repeat';
+    logo.style.maskRepeat = 'no-repeat';
+    logo.style.webkitMaskSize = 'contain';
+    logo.style.maskSize = 'contain';
+
+    // Set fixed dimensions and absolute positioning for movement.
+    logo.style.width = '100px';
+    logo.style.height = '100px';
+    logo.style.position = 'absolute';
+  }
+
+  function moveLogo() {
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+    const logoWidth = logo.offsetWidth;
+    const logoHeight = logo.offsetHeight;
+
+    posX += velocityX;
+    posY += velocityY;
+
+    let bounced = false;
+    if (posX + logoWidth >= screenWidth || posX <= 0) {
+      velocityX *= -1;
+      bounced = true;
+    }
+    if (posY + logoHeight >= screenHeight || posY <= 0) {
+      velocityY *= -1;
+      bounced = true;
+    }
+    if (bounced) {
+      changeLogoColor();
+    }
+    logo.style.left = posX + "px";
+    logo.style.top = posY + "px";
+
+    animationFrame = requestAnimationFrame(moveLogo);
+  }
+
+  function startScreensaver() {
+    screensaver.style.display = "block";
+    // Initialize with a random color/mask before moving.
+    changeLogoColor();
+    moveLogo();
+  }
+
+  function stopScreensaver() {
+    screensaver.style.display = "none";
+    cancelAnimationFrame(animationFrame);
+  }
+
+  function resetIdleTimer() {
+    clearTimeout(idleTimeout);
+    stopScreensaver();
+    // Changed idle time to 10 seconds for testing
+    idleTimeout = setTimeout(startScreensaver, 20000);
+  }
+
+  ["mousemove", "keydown", "click", "touchstart"].forEach(event => {
+    document.addEventListener(event, resetIdleTimer);
+  });
+  resetIdleTimer();
+
+  window.addEventListener("resize", () => {
+    posX = Math.min(posX, window.innerWidth - logo.offsetWidth);
+    posY = Math.min(posY, window.innerHeight - logo.offsetHeight);
+  });
+});
+</script>
+
+
+</body>
+</html>
