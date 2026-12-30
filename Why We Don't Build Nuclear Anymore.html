@@ -3,6 +3,7 @@
 <head>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Do We Not Build Nuclear Anymore?</title>
   <style>
     body {
@@ -16,12 +17,50 @@
     h1, h2 {
       color: #005A9C;
     }
-    blockquote {
-      background: #f9f9f9;
-      border-left: 5px solid #ccc;
-      margin: 20px 0;
-      padding: 10px 20px;
-      font-style: italic;
+    h1 {
+      margin-bottom: 0;
+    }
+    .written {
+      margin: 4px 0 18px;
+      color: #555;
+    }
+    .twitter-tweet {
+      box-sizing: border-box;
+      max-width: 465px;
+      margin: 18px auto 24px;
+      padding: 15px 18px;
+      border: 1px solid #dce1e5;
+      border-radius: 14px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .twitter-tweet p {
+      margin: 12px 0;
+    }
+    .twitter-tweet a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .twitter-tweet a:hover, .twitter-tweet a:focus-visible {
+      text-decoration: underline;
+    }
+    .tweet-author, .tweet-source {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .tweet-author img {
+      border-radius: 50%;
+    }
+    .tweet-author small, .tweet-source {
+      font-size: 13px;
+      color: #536471;
+    }
+    .tweet-author small {
+      display: block;
+    }
+    .tweet-source {
+      justify-content: space-between;
     }
     .note {
       font-size: 0.9em;
@@ -45,11 +84,19 @@
 </head>
 <body>
   <h1>Why Do We Not Build Nuclear Anymore?</h1>
+  <p class="written">Originally written <time datetime="2025-02-07">February 7, 2025</time></p>
 
-  <p>Last week I tweeted:</p>
-  <blockquote>
-    “When I was confused about why America was not building nuclear and nothing I read gave a satisfactory explanation, I got a job at the regulator.<br><br>
-    You can just learn things, even if the knowledge is locked away in a literal tower.”
+  <!-- X oEmbed with omit_script=true keeps engagement counts off this article. -->
+  <blockquote class="twitter-tweet" cite="https://x.com/kirankling/status/1885026541018784148" data-width="465" data-dnt="true">
+    <a class="tweet-author" href="https://x.com/kirankling">
+      <img src="https://pbs.twimg.com/profile_images/1710303705365360640/O_zynws3_x96.jpg" alt="" width="34" height="34" referrerpolicy="no-referrer">
+      <span><strong>Kiran Kling</strong><small>@kirankling</small></span>
+    </a>
+    <p lang="en" dir="ltr">When I was confused about why America was not building nuclear and nothing I read gave a satisfactory explanation, I got a job at the regulator.<br><br>You can just learn things, even if the knowledge is locked away in a literal tower</p>
+    <a class="tweet-source" href="https://x.com/kirankling/status/1885026541018784148">
+      <time datetime="2025-01-30">January 30, 2025</time>
+      <span>View on X &#8599;</span>
+    </a>
   </blockquote>
 
   <p>Simply put, American nuclear is too expensive. Much fuss has been made about the public misunderstanding and unpopularity of nuclear, but these are merely contributors to the prohibitive electricity prices it provides. Utilities don’t build them because they have cheaper options over shorter timelines.</p>
