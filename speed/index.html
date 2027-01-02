@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>My average speed in 2026 · Kiran Kling</title>
+<meta name="description" content="I divided every mile I flew, drove, rowed, biked and walked by all 8,760 hours of 2026. Try it with your year.">
+<link rel="canonical" href="https://kiran.earth/speed/">
+<link rel="icon" href="../favicon-32x32.png">
+<meta property="og:title" content="My average speed in 2026">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://kiran.earth/speed/">
+<meta property="og:description" content="I averaged a 6:07 mile for the whole year, including sleep. Try yours.">
+<meta property="og:image" content="https://kiran.earth/speed/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My average speed in 2026">
+<meta name="twitter:image" content="https://kiran.earth/speed/preview.png">
+<meta name="twitter:creator" content="@kirankling">
+<meta name="twitter:image:alt" content="A rower on the bay, with a plane overhead. My average speed in 2026 was 9.8 mph. I averaged a 6:07 mile for the whole year.">
+<style>
+
+:root{--ink:#101820;--blue:#315e7a;--paper:#fff;--rule:#d2d6d9;--muted:#486071;color:var(--ink);background:var(--paper);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}
+a{color:var(--blue);text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}
+button{border:0;cursor:pointer;padding:0;background:none;font-weight:600;min-height:44px}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #206cd3;outline-offset:3px}
+[hidden]{display:none!important}
+.reader{max-width:680px;margin:auto}
+header,.actions,.formhead,.subhead,dialog footer,.result-line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header,.actions,#msg{margin-inline:5%}
+header{padding:10px 0}
+.brand{font:700 32px/1.15 "Times New Roman",Times,serif;color:#000;text-decoration:none}
+#edit{display:block;width:90%;margin:0 auto;background:#dceef5;color:#143a53;padding:12px 16px;font-size:22px;font-weight:700;text-align:center;line-height:1.35;border-radius:7px}
+#edit:hover{background:#c8e3ee}
+.units{display:flex;align-items:center;font-size:14px}
+.units button{min-width:44px;border-radius:4px;color:var(--muted)}
+.units button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.units span{color:#a4a9ab}
+#poster{width:100%;height:auto;display:block}
+#poster .export-credit{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.actions{padding:8px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap;font-size:15px}
+.switch{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;cursor:pointer}
+.switch input{margin:0;width:40px;height:24px;appearance:none;background:#68737e;padding:3px;border-radius:25px;cursor:pointer;transition:background .2s}
+.switch input:checked{background:var(--blue)}
+.switch input:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch input:checked:before{transform:translateX(16px)}
+.switch:has(input:disabled){opacity:.55;cursor:default}
+.link{color:var(--blue)}
+.primary{background:#131d28;color:white;border-radius:5px;padding:10px 17px}
+.primary:hover{background:var(--blue);color:white}
+#save{display:inline-flex;align-items:center;gap:6px}
+#msg{font-size:14px;color:var(--muted);margin-top:10px}
+#again{margin-inline:auto;color:var(--blue);text-decoration:underline;display:block}
+dialog{width:min(96vw,560px);scroll-padding-block:135px 102px;max-width:none;max-height:92vh;max-height:92dvh;color:var(--ink);background:var(--paper);padding:0 24px;border:1px solid #ccd1d5;border-radius:12px;overscroll-behavior:contain}
+dialog::backdrop{background:#0b1a2e80}
+body:has(dialog[open]){overflow:hidden}
+.editor-head,dialog footer{position:sticky;background:var(--paper);z-index:1}
+.editor-head{top:0;padding:12px 0 4px}
+.formhead{padding-bottom:8px}
+.formhead h2{margin:0;font:700 28px "Times New Roman",Times,serif;letter-spacing:-.6px}
+#close{font-size:28px;line-height:1;min-width:44px;text-align:right}
+.choices{display:grid;grid-template-columns:1fr 1.15fr;padding:3px;background:#eef1f4;border-radius:8px;font-size:14px}
+.choices button{padding:0 5px;border-radius:6px}
+.choices button[aria-pressed=true]{background:var(--ink);color:white}
+.choices button:focus-visible{outline-offset:0}
+#prompt-intro{margin:12px 0 16px;font-size:15px}
+#prompt-text{border-left:3px solid var(--blue);padding:0 0 0 15px;margin:0 0 18px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+#prompt-panel footer{gap:10px;flex-wrap:nowrap}
+#copy-status{font-size:14px;color:var(--muted)}
+#copy-prompt{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.subhead button{color:var(--blue);font-size:14px}
+form p{font-size:14px;color:var(--muted);margin-top:14px}
+form label{font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
+form input,form select{border:1px solid #b1bbc4;border-radius:5px;background:white;width:100%;min-width:0;min-height:44px;padding:6px 9px;font-size:16px;color:var(--ink)}
+form select{cursor:pointer;text-overflow:ellipsis}
+form input[aria-invalid=true]{border:2px solid #a92f13}
+.identity{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;margin-top:12px}
+.landscape{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-top:12px}
+.activity{margin:0;padding:15px 0 17px;border-top:1px solid var(--rule)}
+.activity-line{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.activity-name{font-weight:650;flex:1}
+.dot{flex:none;width:13px;height:13px;border-radius:50%}
+.remove{display:grid;place-items:center;color:var(--muted);width:44px}
+.remove:hover{color:#bd2d0a;background:#fff4ef}
+.method{margin-bottom:9px;color:var(--muted);background-color:#f5f7fa;border-color:transparent}
+.fields{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:10px}
+.fields+.fields{margin-top:9px}
+.fields label{font-size:13px;color:#405266}
+dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap:wrap;gap:5px}
+#problem{font-size:14px;color:#96270c;margin:0;width:100%}
+.result-line{width:100%;font-size:16px;gap:6px;flex-wrap:wrap}
+#live{font-variant-numeric:tabular-nums}
+#add{font-size:14px}
+#apply:disabled{opacity:.55}
+@media(max-width:570px){
+ header{padding:5px 0 9px}
+ #edit{font-size:20px}
+ .actions{font-size:14px;gap:4px;padding:5px 0}
+ .units button{min-width:37px}
+ .primary{padding:10px 13px}
+ .switch{gap:6px}
+ .switch input{width:36px}
+ .switch input:checked:before{transform:translateX(12px)}
+ dialog{padding:0 15px}
+ .identity{grid-template-columns:minmax(0,1fr) 108px;gap:8px}
+ .fields{gap:8px}
+ .choices{font-size:14px}
+ .result-line{font-size:15px}
+}
+@media(max-width:370px){
+ .brand{font-size:27px}
+ .choices{font-size:13px}
+ .formhead h2{font-size:24px}
+ .actions{font-size:13px}
+ .units button{min-width:32px}
+ .fields input{padding-inline:5px}
+ .landscape{gap:6px}
+ .identity{grid-template-columns:minmax(0,1fr) 98px}
+ #prompt-panel footer{flex-direction:column}
+ #copy-prompt{width:100%;justify-content:center}
+ #copy-status:empty{display:none}
+ .result-line,#add{font-size:13px}
+ .result-line .primary{padding:9px}
+}
+@media(max-height:500px){.editor-head{position:relative}.formhead{padding:0}.editor-head{padding-top:0}dialog{scroll-padding-top:10px}dialog footer{padding:4px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="a6c9dea4-1780-4ec6-bed4-e168abbb9580"
+            data-domains="kiran.earth,www.kiran.earth" data-do-not-track="true"
+            data-exclude-search="true" data-exclude-hash="true"></script>
+</head>
+<body>
+<main class="reader">
+<header>
+  <a class="brand" href="../index.html">Kiran.Earth</a>
+  <div class="units" role="group" aria-label="Distance units"><button id="mi" aria-pressed="true">mi</button><span aria-hidden="true">/</span><button id="km" aria-pressed="false">km</button></div>
+</header>
+<button class="primary" id="edit" aria-haspopup="dialog">Try yours →</button>
+<h1 class="sr" id="heading">My average speed in 2026</h1>
+<noscript><style>#poster,.units,.actions,#edit{display:none}</style><h2>My average speed in 2026</h2><p>I covered about 85,959 miles in 8,760 hours. I averaged a 6:07 mile for the whole year. Enable JavaScript to try the calculator.</p></noscript>
+<div class="actions">
+  <label class="switch"><input id="fly" type="checkbox" role="switch" checked>Include flights</label>
+  <button id="save"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Save image</button>
+</div>
+<p id="msg" hidden role="status"></p>
+<button id="again" hidden>Back to Kiran’s year</button>
+<figure>
+  <svg id="poster" viewBox="0 0 800 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graphic-title graphic-desc"></svg>
+  <figcaption class="sr" id="summary" aria-live="polite"></figcaption>
+</figure>
+</main>
+<dialog id="editor" aria-labelledby="formtitle">
+<div class="editor-head">
+<div class="formhead"><h2 id="formtitle">Your year in motion</h2><button type="button" id="close" aria-label="Cancel edits">×</button></div>
+<div class="choices" role="group" aria-label="How to calculate your year">
+  <button type="button" id="numbers-mode" aria-pressed="true" aria-controls="inputs">Enter your numbers</button>
+  <button type="button" id="prompt-mode" aria-pressed="false" aria-controls="prompt-panel">Claude Code or Codex</button>
+</div>
+</div>
+<form id="inputs" autocomplete="off" novalidate>
+  <div class="identity">
+    <label>Name on graphic<input type="text" id="person" maxlength="36" placeholder="Name or nickname" autocomplete="off"></label>
+    <label>Units<select id="edit-units"><option value="mi">Miles</option><option value="km">Kilometers</option></select></label>
+  </div>
+  <label class="landscape">Illustration<select id="scene">
+    <option value="auto">Auto · my activities</option>
+    <option value="city">City</option>
+    <option value="coast">Coast</option>
+    <option value="mountains">Mountains</option>
+  </select></label>
+  <p id="hint">Start with Kiran’s estimates or clear them. Rename any activity, then choose how to count it.</p>
+  <p id="flight-note" hidden>Flights are off. Editing a flight turns them back on.</p>
+  <div class="subhead">
+    <button type="button" id="clear">Clear numbers</button>
+    <button type="button" id="defaults">Use Kiran’s numbers</button>
+  </div>
+  <div id="fields"></div>
+  <footer>
+    <p id="problem" role="alert" hidden></p>
+    <div class="result-line"><strong id="live" aria-live="polite"></strong><button type="button" id="add" class="link">+ Add activity</button><button class="primary" id="apply">See my year →</button></div>
+  </footer>
+</form>
+<datalist id="activities">
+  <option>Flying</option><option>Driving</option><option>Walking</option><option>Running</option><option>Biking</option><option>Train</option><option>Subway</option><option>Hiking</option><option>Swimming</option><option>Skiing</option><option>Rowing</option>
+</datalist>
+<section id="prompt-panel" aria-label="Prompt for Claude Code or Codex" hidden>
+<p id="prompt-intro">Paste this into Claude Code or Codex to build your own page. The prompt contains no calculator entries.</p>
+<div id="prompt-text">How fast did I go in <span id="prompt-year">2026</span>, including the time I spent asleep? Build me a phone-friendly page inspired by https://kiran.earth/speed/ using my own data.
+
+Ask for my name or nickname, how I spent my time, and which records I want you to use. Check approved sources like flight logs, calendars and fitness exports. Include everyday travel, sports and adventures. Ask for estimates where records are missing, label the estimates, skip canceled trips and count each journey once.
+
+Total the distance and time for each activity. My annual speed is total distance divided by <span id="prompt-hours">8,760</span> hours. Also divide by hours in motion to get my moving average. Show each activity’s speed and how much it contributed to my annual average.
+
+Express my annual average as a running split on the graphic, in minutes and seconds per mile or kilometer. Calculate the pace from the unrounded distance and all hours of the year, including sleep. Update it when the units, activities or flight setting change.
+
+Make a personalized graphic with my name and an original illustration of the activities, interests and places that defined my year. Go beyond the commute. Use a Sankey diagram with colored ribbons connecting each activity’s share of moving time to its share of distance. Make the whole graphic downloadable as a PNG.
+
+Center a large, prominent “Try yours” button near the top of the page. Ask readers for a name or nickname to put on their graphic. Let them add, rename or remove activities and enter yearly totals or a typical routine, like minutes per day or distance per trip. Update their average as they type. Let them switch units and include or exclude flights.
+
+When they choose “See my year,” redraw the illustration and Sankey diagram around their activities. Keep all controls above the graphic and end the page with the chart. Let them edit their result and save it as an image. Keep their entries in the browser.
+
+Keep addresses, private routes and raw records out of the page. Check the math, test on phone and desktop, and show me an unpublished local preview.</div>
+<footer>
+  <span id="copy-status" role="status"></span>
+  <button id="copy-prompt" type="button" class="primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M13 4V3a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v8a1 1 0 0 0 1 1h1"/></svg>Copy prompt</button>
+</footer>
+</section>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KM=1.609344;
+const visitorYear=Math.max(2026,new Date().getFullYear()-1);
+const daysIn=year=>(Date.UTC(year+1,0,1)-Date.UTC(year,0,1))/86400000;
+const ink='#112c42', paper='#ffffff', blue='#195fd0', red='#ce4523', teal='#007e6b', yellow='#f7b733', purple='#895398';
+const colors=[blue,red,teal,purple,yellow,'#ae3059','#486c82','#48701f','#975024','#4e51af','#007896','#953b90'];
+const fmt=(n,precision=0)=>n.toLocaleString('en-US',{minimumFractionDigits:precision,maximumFractionDigits:precision});
+const rate=n=>n>0&&n<.005?'＜0.01':fmt(n,n>0&&n<.1?2:1);
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const original={year:2026,name:'',scene:'auto',rows:[
+  {name:'Flying',method:'total',values:[106456/KM,8753/60]},
+  {name:'Driving',method:'commute',values:[15,220,60,2000,37,3400,83]},
+  {name:'Rowing',method:'meters',values:[21000,365,100]},
+  {name:'Biking',method:'speed',values:[2500,17]},
+  {name:'Walking',method:'daily',values:[30,3]}
+].map((r,i)=>({...r,color:colors[i]}))};
+let data=original, metric=false;
+const unit=()=>metric?'km':'mi', speed=()=>metric?'km/h':'mph';
+const kinds=[
+  ['flying',/\b(flights?|flying|fly|air|airplanes?|planes?|aviation|airline|airfare)\b/i],
+  ['rail',/\b(rail|trains?|subway|metro|tram|transit|bart|tube|railway)\b/i],
+  ['biking',/bik|cycl|pedal/i],['running',/\brun|jog|marathon|sprint/i],
+  ['hiking',/hik|trek|backpack/i],['skiing',/\bski|snowboard/i],
+  ['walking',/walk|on foot|stroll/i],['swimming',/swim/i],
+  ['rowing',/\brow|scull|paddl|kayak|canoe/i],
+  ['driving',/driv|\b(car|cars|road|taxi|uber|lyft|truck|commute|bus|rideshare)\b/i]
+];
+const kindOf=name=>kinds.find(([,pattern])=>pattern.test(name))?.[0]||'other';
+
+// Values use miles and hours internally, except for explicitly labeled meters and minutes.
+const methods={
+  total:{title:'Annual distance and hours',fields:[['Total mi','Total hours']],
+    sum:([d,h])=>[d,h]},
+  speed:{title:'Annual distance and speed',fields:[['Total mi','Average mph']],
+    sum:([d,s])=>[d,s?d/s:0]},
+  trips:{title:'Distance and time per trip',fields:[['Mi per trip','Trips per year','Min per trip']],
+    sum:([d,n,t])=>[d*n,n*t/60]},
+  daily:{title:'Daily minutes and speed',fields:[['Min per day','Average mph']],
+    sum:([t,s],days)=>[t*days*s/60,t*days/60]},
+  meters:{title:'Meters and time per session',fields:[['Meters each','Sessions per year','Min each']],
+    sum:([m,n,t])=>[m*n/(1000*KM),n*t/60]},
+  commute:{title:'Commute and other trips',fields:[['One way (mi)','Round trips','Min per round trip'],['Work trips (mi)','Work trip hours'],['Other trips (mi)','Other trip hours']],
+    sum:([d,n,t,wd,wh,od,oh])=>[2*d*n+wd+od,n*t/60+wh+oh]}
+};
+function compute(profile,withAir=true,inKm=metric){
+  const days=daysIn(profile.year),yearHours=days*24;
+  const modes=profile.rows.map(row=>{
+    const [miles,hours]=methods[row.method].sum(row.values,days);
+    const name=row.name.trim(),kind=kindOf(name);
+    return {name,kind,color:row.color,dist:miles*(inKm?KM:1),hours};
+  }).filter(m=>m.dist>0&&(withAir||m.kind!=='flying'));
+  const dist=modes.reduce((s,m)=>s+m.dist,0),hours=modes.reduce((s,m)=>s+m.hours,0);
+  return {modes,dist,hours,annual:dist/yearHours,moving:hours?dist/hours:0,days,yearHours};
+}
+// The artwork, labels and chart share one coordinate system, including the saved PNG.
+function bay(plane) {
+  const cables=[400,666].map((x,i)=>{
+    const hangers=Array.from({length:18},(_,j)=>{
+      const dx=(j+1)*14, t=dx/266;
+      const y=176+4*t*(1-t)*82;
+      return '<path d="M'+(x+dx)+' '+y+'V277"/>';
+    }).join('');
+    return `<path d="M${x} 176q133 164 266 0" stroke-width="3"/><g stroke-width="1.6">${hangers}</g>`;
+  }).join('');
+  const towers=[400,666].map(x=>`<g transform="translate(${x} 0)" stroke="${ink}" fill="none">
+    <path stroke-width="5" d="M-9 298L-6 169M9 298L6 169M-7 183H7M-7 208H7M-8 233H8M-9 260H9"/>
+    <path stroke-width="2" d="M-6 184l12 24-13 25 15 26-16 18m14-93-12 24 13 25-15 26 16 18"/>
+    <path d="M-13 287H13V304H-13Z" fill="${ink}"/></g>`).join('');
+  return `<defs><clipPath id="horizon"><path d="M0 86H800V382H0Z"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="${paper}"/><stop offset="1" stop-color="#c5e0e7"/>
+    </linearGradient>
+    <linearGradient id="mist"><stop stop-color="${paper}"/><stop offset="1" stop-color="${paper}" stop-opacity="0"/></linearGradient></defs>
+    <g clip-path="url(#horizon)">
+    <path fill="url(#sky)" d="M320 120H800V317H320Z"/>
+    <circle cx="574" cy="243" r="56" fill="#ff7243"/>
+    <path d="M455 244h71m-51-9h18m200-64h96m-67-9h28M548 204h44" stroke="${paper}" stroke-width="4"/>
+    <path d="M312 289l30-18 30 3 44-16 18 2 38-9 53 10 18-7 23 1 58 15 29-9 42 2 48-33 27-4 30-12v108H312Z" fill="#91bcca"/>
+    <path d="M344 292l68-15 33 3 27-14 34-4 37 18 61-7 21 2 21-8 32 1 67-18 55 5v57H344Z" fill="#6392ae"/>
+    <path d="M0 83H320V292H0Z" fill="${paper}"/>
+    <path d="M320 85H500V290H320Z" fill="url(#mist)"/>
+    <path d="M0 295l80-5 63 1 65-5 47 3 25-8 19 3 21-9 19 5 20-11 15 9 51 14 79 6 74-6 59 3 97-17 66-8v57H0Z" fill="#3e7187"/>
+    <path d="M285 296v-11h8v-13h8v4h9v-18h11v10h4v-37l7-30 6 30v31h7v-16h9v32h5v-18h7v25h24v11Z" fill="#427587"/>
+    <path d="M273 278H293L309 296H265Z" fill="${ink}"/>
+    <g stroke="${ink}" fill="none">
+      <path d="M287 269Q347 261 400 176" stroke-width="3"/>
+      <path d="M295 266v12m15-18v18m15-25v26m15-34v34m15-49v49m15-63v63m15-81v81" stroke-width="1.7"/>
+      ${cables}
+      <path d="M285 279H800" stroke-width="7"/>
+      <path d="M285 286H800" stroke-width="2"/>
+    </g>${towers}
+    <g fill="${ink}"><path d="M450 275l3-6 7-1 5 1 4 6zm32 0v-8h18v8zm134 0 4-5h7l5 5zM746 275v-7h17l5 7z"/></g>
+    <path d="M0 299q67 1 117-3l67 3 46-3 40 3H800v88H0Z" fill="#80c5d3"/>
+    <path d="M0 300H800v7H0ZM0 325l141-3H0Zm800-9-125 3 125 1zM0 382v-25l85 1 154 10 212-2 137 3 212-14v27z" fill="#5098b5"/>
+    <path d="M518 301h130l-21 5h-80zm31 11h67l-17 5h-47zm-23 11h95l-40 3h-40zm29 9h46l-44 4z" fill="#fed389"/>
+    <path d="M20 307h80m10 9h123m-39-10h70m45 9h10m70-7h92m198 22h108M8 337h152m463 8h95m-203 10h78m-547 9h24m617 2h129m-715 7h228" fill="none" stroke="${paper}" stroke-width="3"/>
+    <path d="M5 346h75m26-17h111m507-16h77m-201 43h84m-248 20h94" stroke="#236683" stroke-width="3"/>
+    ${plane?`<g transform="translate(595 130) rotate(-13) scale(.9)">
+       <path d="M-94 0H-165M-108 8H-150M-172 0H-188" stroke="#80aeca" stroke-width="3"/>
+       <path fill="${blue}" d="M-64-4l-21-25 13-1 28 21L-1-10l-44-42 17-1 67 43 37 1q13 0 22 11c3 6-22 8-35 8H36l-62 38h-16L0 10h-46l-23 9h-12l14-14-13-5z"/>
+       <path fill="${ink}" d="M28 9l-55 34h-8L3 9zm-1-18-55-40h-9L5-9zM-4 25h21v7H-4zm0-57h20v7H-4z"/>
+       <path d="M-44-2H64" fill="none" stroke="${paper}" stroke-width="3" stroke-dasharray="3.5 5"/>
+       <path d="M74-5h11l6 5H78Z" fill="${paper}"/>
+    </g>` : '' }
+    <!-- A single scull in the foreground, with the rower facing the stern. -->
+    <g transform="translate(236 348) scale(.92)">
+      <path d="M-285 2h477l-42 6-105 2-189-2z" fill="#3e819c"/>
+      <path d="M-228-7Q-30 0 209-8Q181 4 112 5H-119Q-186 4-228-7" fill="${ink}"/>
+      <path d="M-225-9Q0-5 208-10L194-5Q-60 3-216-5Z" fill="#fffaf0"/>
+      <path d="M-214-5Q0 1 185-3" fill="none" stroke="${red}" stroke-width="3"/>
+      <circle cx="208" cy="-9" r="3.8" fill="${ink}"/>
+      <path d="M-88-12h119l11 6H-93Z" fill="${ink}"/>
+      <path d="M-53-28L77-29" stroke="${ink}" stroke-width="3.4"/>
+      <path d="M74-31l20-5 12 1-6 9-26-1z" fill="${ink}"/>
+      <path d="M-67-11l22-21q4-3 10-1l33 10-1 11-39-12-20 16z" fill="#bd4c28"/>
+      <path d="M-71-12l29-12 35 7" fill="none" stroke="#ef8d5d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-74-6l-2-10 11 3 2 6zm48-26L-1-29q11 12 2 18l-27-6Z" fill="${ink}"/>
+      <path d="M-12-29q-8-16-23-24l5-9q11-2 19 4 8 6 17 28l-16 5Z" fill="${teal}"/>
+      <path d="M-32-53l8-7-4-7-10 5Z" fill="#db6947"/>
+      <path d="M-41-70q4-10 15-3l-2 11-10 3-1-5h-5Z" fill="#ec8d57"/>
+      <path d="M-42-68l-6-1 5-4q2-9 15-5 5 2 5 8l-4 6-4-7Z" fill="${ink}"/>
+      <path d="M-45-73l20-3" stroke="#fdcd52" stroke-width="2.5"/>
+      <path d="M-28-55l-12 11-15 15" fill="none" stroke="#ac4329" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-21-54l-9 17-24 9" fill="none" stroke="#f4995d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-54-29L61 14M-35-11l17-4 16 5" fill="none" stroke="${ink}" stroke-width="4"/>
+      <path d="M55 9l40 10-6 9-34-14Z" fill="${ink}"/>
+      <path d="M78 29h40m-406-21h165M-75 14H45m121-6h50" stroke="${paper}" stroke-width="3"/>
+    </g></g>`;
+}
+const p=(d,c=ink)=>'<path fill="'+c+'" d="'+d+'"/>';
+const line=(d,c=ink,w=3)=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'"/>';
+const dot=(x,y,r,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const at=(x,y,k,art)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+art+'</g>';
+const skin='#e98a55',shade='#b85335';
+function onFoot(k,shirt=blue){
+  const hike=k==='hiking',run=k==='running',ski=k==='skiing';
+  const feet=ski?line('M-61-2H42q14 0 17-5',ink,4)+line('M-63-4l53-42m-29 35 49-28',shade,2):'';
+  const pack=hike?line('M25-46L36-1',ink,3)+p('M-9-71l-13 2-10 27 12 4Z',red):'';
+  const stride=run?'M-4-39l-13 17-22-7':ski?'M-10-33L-6-16-17-7':'M-5-41l-6 19-12 17';
+  const front=run?'M-5-39l23 8-6 24':ski?'M-10-31l26 5L5-8':'M-5-42L10-23 19-4';
+  const boots=run?'M-38-28l-3 11m52 10 11 3':ski?'M-17-6h8M4-6h11':'M-23-5l7 2m34-1h9';
+  const body=ski?'M-20-33l16-23 17 1-14 26Z':'M-15-41l10-30 15 3-7 30Z';
+  const head=ski?at(14,-55,1,dot(0,0,9,skin)+p('M-11 0q0-14 15-10l7 7-2 4Z')):
+    dot(7,-76,8,skin)+p('M-3-76q1-10 10-10l14 9H8l-7 6Z');
+  return feet+pack+line(stride,shade,8)+line(front,ski?ink:skin,8)+
+    line(run?'M-5-39l-8 11m9-11 13 5':ski?'M-10-32L6-27':'M-4-42l-3 12m3-12 7 12',ink,11)+line(boots,ink,5)+
+    line(ski?'M2-50l-18 5-7 9':run?'M4-62l-22 4-5 13':hike?'M3-63l13 17 9 2':'M5-64l-13 15-16 4',shade,6)+
+    head+p(body,shirt)+
+    line(ski?'M5-51l-9 11 16 1':run?'M5-63l12 12 14-12':hike?'M2-63l-7 18 14 9':'M4-63l5 14 15 5',skin,6);
+}
+
+// A visitor's illustration has three depths: skyline, water or rail, and a foreground path.
+function visitorArt(modes,scene='auto'){
+  const active=new Map();
+  for(const m of modes){
+    if(!m.dist)continue;
+    const previous=active.get(m.kind);
+    if(!previous || previous.hours<m.hours)active.set(m.kind,m);
+  }
+  const has=k=>active.has(k);
+  const color=k=>/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(active.get(k)?.color)?active.get(k).color:blue;
+  const water=has('rowing')||has('swimming');
+  const land=['driving','walking','running','biking','hiking','skiing']
+    .filter(has).sort((a,b)=>active.get(b).hours-active.get(a).hours);
+  if(scene==='auto')scene=water?'coast':has('hiking')||has('skiing')||has('biking')||has('running')?'mountains':'city';
+  const shore=scene==='coast',snow=has('skiing');
+  const pine=(x,y,k,c)=>at(x,y,k,p('M0-80l15 34H9l12 22h-8L28-3H3v5h-6v-5h-25l15-21h-8l12-22h-6Z',c));
+  const range=p('M360 284l61-49 17 1 36-30 59 41 60-37 42 29 53-51 123 74v46H360','#b0cfdb')+
+    p('M370 283l91-44 17 3 36-15 85 38 81-35 42 13 80-20v80H370','#79a7ba');
+  const peaks=p('M370 293l83-61 15 1 42-31 45 31 14-1 63 40 56-31 84-25 28 21v70H370','#4887a2')+
+    p('M519 293l77-62 18-1 67-61 60 49 14-2 45 39v44H519','#326485')+
+    p('M599 247l82-78 25 54-25-6-7 23-13-12-26 22 5-22Z','#67a0b5')+
+    p('M616 228l65-59 52 42-32-12 5 16-21-17-13 15-3-10-26 20 4-10ZM477 228l33-26 34 24-23-7-5 8-11-11Z',paper)+
+    p('M427 302q83-46 147-33t128 0l98-27v65H427Z','#1c5766')+
+    [[450,.35],[469,.54],[482,.43],[501,.6],[543,.42],[561,.28],[725,.5],[751,.76],[778,1],[798,.69]].map(([x,k])=>pine(x,293,k,'#133e4b')).join('');
+  const city=p('M376 295v-39h30v-26h8v-45l13 7v48h13v-18h36v34h39v-56h29v22h10v32h20v-16h25v-30h34v28h36v-50h28v42h32v-30h24v34h21v-22h26v92Z','#6e99b6')+
+    p('M380 300v-25h51v-22h35v-49h22v-9h17v75h26v-19h22v-11h25v24h14v-37h16v-22h8v-17h6v17h8v22h14v48h14v-44h39v14h14v-20h39v35h20v-34h30v86Z','#285575')+
+    line('M619 195v-25M468 199h38M711 222h39',ink,2)+
+    line('M414 204v20m-10 27v7m72-43v11m0 9v9m10-25v13m44-23v23m78 5v18m12-37v24m60 0v10m45-14v6m18-7v14m42-16v12','#fed188',4)+
+    p('M369 303v-13h35v-14h25v-12h27v17h34v-19h42v18h33v-8h26v-13h36v13h49v-11h50v12h27v-11h47v40Z');
+  const beacon=p('M365 297l74-32 74 22 39 4 45-11 18-12 62-9 79-23 44 4v60Z','#306f80')+
+    p('M645 270l11-54h18l10 54Z',paper)+p('M649 243h30l-2-14h-25zm-3 18h37l-2-10h-33z',red)+
+    p('M649 218h32v-5h-4v-15l-12-11-12 11v15h-4Zm8 7h5v8h-5Zm-49 42v-20l15-9 18 9v16Z')+
+    p('M657 202h16v10h-16z','#ffc346')+line('M665 191v-9M665 201v11',ink,2)+
+    p('M415 293l58-2 41 3 68-6 32-22 53-3 15-8 25 4 34-20 28 3 31-14v83H412Z','#174357');
+  const defs='<defs><linearGradient id="visitorSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+paper+'"/><stop offset="1" stop-color="#b0d8e8"/></linearGradient><linearGradient id="west"><stop stop-color="'+paper+'"/><stop offset="1" stop-color="'+paper+'" stop-opacity="0"/></linearGradient><clipPath id="vista"><path d="M0 275H360V86H800V382H0Z"/></clipPath></defs>';
+  const sky=p('M360 102H800V300H360Z','url(#visitorSky)')+dot(535,has('flying')?234:205,has('flying')?51:65,'#ff7344')+
+    line('M685 164h57m-3-9h40M406 199h101m-36 8h68m58 23h62',paper,4)+range+
+    (shore?beacon:scene==='mountains'?peaks:city)+p('M360 86H490V306H360Z','url(#west)');
+  const plane=has('flying')?'<g transform="translate(598 132) rotate(-13) scale(.91)">'+
+    line('M-98-1H-190M-108 6H-156','#71a0bd',3)+p('M-61-6l-25-25h13l33 21H2l-43-40h16l62 40h36q11 0 23 10 6 7-31 8H37l-61 40h-17L1 8h-44l-26 11h-11l14-16-14-8Z',color('flying'))+
+    p('M-1 9h29l-54 35h-9ZM-38-48h10L26-10H5ZM-5-33h21v7H-5ZM-5 24h21v7H-5Z')+
+    p('M74-6h10l6 5H78Z',paper)+Array.from({length:14},(_,i)=>dot(-43+8*i,-1,1.65,paper)).join('')+'</g>':
+    line('M419 156q9-4 17 4 5-10 17-10M391 173q8-3 12 4 5-7 12-7M717 136q10-4 18 5 7-11 19-10',ink,3);
+  const sea=p('M0 294H800V385H0Z','#75c4d1')+
+    p('M0 319l130-3 53 4 275 2-274 3-184-3ZM0 354l113 4 154-2 128 8 251-8 154-14v48H0Z','#3586a7')+
+    p('M467 296h125l-25 6h-77zm23 13h79l-18 5h-50zm29 11h67l-41 5z','#ffd994')+
+    line('M14 306h54m29 7h94m-57-12h101m-25 34h96m42-28h51m25 43h90m171-27h91m-167 12h96m-534 36h104m254-1h100m83-8h129',paper,3)+
+    line('M76 352h43m169-27h50m300-22h41m38 10h47m-187 36h69','#27637e',3);
+  const train=at(715,286,land.length||water ? .77 : 1,
+    p('M-326-34H-16Q6-35 41-10q15 9-12 9h-355Z',paper)+
+    p('M-326-28H-24v10h-302ZM-10-28Q6-31 30-13H9Z')+
+    p('M-326-13H25l10 6h-361Z',color('rail'))+
+    line('M-300-32v17m25-17v17m25-17v17m25-17v17m25-17v17m44-17v17m25-17v17m25-17v17m25-17v17m25-17v17',paper,3)+
+    line('M-178-33v31m-186 1H102M-286 1v20m117-20v20M-57 1v20',ink,5));
+  const tire=x=>dot(x,-13,13)+dot(x,-13,7,'#96c1ce')+dot(x,-13,3);
+  const car=p('M-82-11v-18l12-23h65q12 2 38 20l33 6 10 8 1 9-18 2H-74Z',color('driving'))+
+    p('M-70-32l7-15h18v15Zm31 0v-15h21v15Zm27 0v-15h7q7 0 29 15ZM-81-9h157v-4H-81Z')+
+    line('M-51-54h39m-38 0v4m35-5v5',ink,3)+line('M-63-44h12m16 0h12m17 0H0M59-21h13',paper,3)+
+    tire(-53)+tire(45)+p('M-83-28h7v7h-7Z',yellow)+line('M-88-29h-40m36 11h-18','#487489',3);
+  const wheel=x=>'<circle cx="'+x+'" cy="-21" r="20" fill="none" stroke="'+ink+'" stroke-width="4"/>'+dot(x,-21,3);
+  // The bicycle frame, handlebars and wheel centers share their attachment points.
+  const cycle=wheel(-34)+wheel(33)+line('M-11-53l8 16-8 24',shade,7)+
+    line('M-34-21l18-26 39 1-21 30h-36m36 0-19-36m50 31-12-34H31',ink,4)+
+    line('M-21-51h12m-2 38h7M2-16l8-4',ink,4)+dot(2,-16,5)+
+    line('M-13-52L7-41 8-22',skin,7)+line('M-12-52L7-41',ink,10)+
+    p('M-21-54Q-11-72 11-72l5 11-22 13Z',color('biking'))+
+    line('M9-66l7 10 14 2',skin,6)+dot(20,-74,8,skin)+
+    p('M7-75q3-11 16-9l8 7-20 5zM22-74h8l-5 4zM7-24l10 4-11 3z');
+  const row=p('M-178-6Q0 0 178-7Q139 4 87 4H-99Q-153 2-178-6Z')+
+    line('M-162-6Q8-2 165-7',paper,3)+line('M-29-32L94-48',ink,3)+p('M89-50l23-7-2 9-18 3Z')+
+    line('M-60-12l18-17 35 12',skin,8)+line('M-20-18l14 3',ink,11)+
+    p('M-11-20L-24-51Q-7-60 5-21Z',color('rowing'))+dot(-23,-57,7,skin)+
+    p('M-36-60l18-6 5 7-24 3Z')+line('M-17-49l-8 14-18 7',skin,6)+
+    line('M-42-28L48 10',ink,3)+p('M46 6l28 9-5 8-26-13Z')+line('M-219 6h101M-180 11h146m91 10h59',paper,3);
+  const swim=line('M-42-4L8-8',color('swimming'),12)+line('M-11-7L7-30l20 10M4-6L52-7',skin,8)+
+    dot(26,-10,10,skin)+p('M15-8q0-18 18-10l4 6Zm15-3h8l-6 4Z')+
+    line('M-86-4h42m-21-9 7 5m4-15 5 12M-69 2H21m14-2h40m-46 8H-7',paper,4);
+  if(scene==='bay'){
+    // Keep the original San Francisco skyline and single scull alongside the shoreline path.
+    return bay(has('flying'))+'<g stroke-linecap="round" stroke-linejoin="round">'+
+      p('M423 382l45-36 80-17 65-2 107-12 80-3v70Z','#448373')+
+      p('M421 382l54-31 82-13 124-6 119-9v59Z','#b7ced6')+
+      line('M462 370h123m24 0h42m32 0h98',paper,3)+
+      line('M472 375h67m36 0h42m61 0h68','#79a9bc',3)+
+      at(539,364,.72,car)+at(655,361,.75,cycle)+at(748,361,.77,onFoot('walking',color('walking')))+'</g>';
+  }
+  const pieces=[];
+  const path=land.length>0;
+  const lake=water||shore;
+  const grass=snow?'#d5edf2':lake?'#4c8b75':scene==='city'?'#5a8a80':'#86aa70';
+  pieces.push(sky,plane,lake?sea:
+    p('M0 306l80-12 83 3 74-11 67 4 87-9 86 13 179-2 144-20v117H0Z',grass)+
+    p('M0 322q112-24 266-13t260-4l274-10v90H0Z',snow?'#a0cad8':'#346863'));
+  if(has('rail'))pieces.push(train);
+  if(path){
+    // Leave a stretch of open water behind the figures on the path.
+    const edge=water?338:324;
+    pieces.push(p('M0 '+edge+'l75-9 128-4 100 2 133 10 80-4 153 3 131-5v75H0Z',grass),
+      p('M0 '+(edge+2)+'H800V390H0Z',snow?'#e7f4f7':shore?'#f6deac':'#accacf'),
+      line('M0 371h800',paper,3)+line('M35 377h138m233 0h188m37 0h78',snow?'#8abac8':'#7598a7',3));
+  }
+  if(water){
+    const x=path?(land.length===3?490:606):260;
+    if(has('rowing'))pieces.push(at(x,path?324:348,path ? .58 : 1.05,row));
+    if(has('swimming'))pieces.push(at(has('rowing')?(path?286:604):x,path?318:346,path ? .8 : 1.42,swim));
+  }
+  if(path){
+    const positions=[[257],[190,477],[126,354,634],[115,328,488,674],[100,265,408,550,700],[92,241,369,488,609,728]][land.length-1];
+    land.forEach((kind,i)=>{
+      const art=kind==='driving'?car:kind==='biking'?cycle:onFoot(kind,color(kind));
+      const scale=[1,1,.92,.87,.82,.78][land.length-1]*(i===1&&land.length===2 ? .92 : 1);
+      const x=positions[i];
+      const k=scale*(water&&x>275&&kind!=='driving' ? .82 : 1);
+      const sceneWidth=kind==='driving'?149:kind==='biking'?110:80;
+      pieces.push(at(x,364,k,p('M-'+sceneWidth/2+' 0L0-4 '+sceneWidth/2+' 0 1 2Z','#668893')+art));
+    });
+  }
+  if(!water&&!path&&!has('rail')){
+    const track='M-8 352C172 285 259 380 409 332S634 335 807 320';
+    pieces.push(line(track,paper,7),'<g stroke-dasharray="7 10">'+line(track,has('other')?color('other'):blue,4)+'</g>',
+      dot(95,326,10,paper),dot(95,326,6),dot(559,312,12,paper),dot(559,312,8,red));
+  }
+  return defs+'<g clip-path="url(#vista)" stroke-linejoin="round" stroke-linecap="round">'+pieces.join('')+'</g>';
+}
+
+const type='Arial, Helvetica, sans-serif';
+const bold='font-weight="bold"';
+const serif='font-family="Times New Roman, Times, serif"';
+const measure=document.createElement('canvas').getContext('2d');
+function widthOf(text,size,face='bold'){
+  measure.font=face==='serif'?size+'px "Times New Roman", Times, serif':face+' '+size+'px Arial, sans-serif';
+  return measure.measureText(text).width;
+}
+function fit(text,width,size,face){
+  return Math.min(size,Math.floor(size*width/Math.max(1,widthOf(text,size,face))));
+}
+function label(x,y,text,size,attrs='',align='start',color=ink){
+  return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${color}" ${attrs}>${esc(text)}</text>`;
+}
+function titleFor(withAir){
+  const who=data.name?data.name+'’s':'My';
+  return who+(withAir?' average speed in '+data.year:' '+data.year+' without flights');
+}
+// Use total elapsed time, including sleep, and the unrounded distance in the selected unit.
+function runningSplit(s){
+  if(!s.dist)return null;
+  const seconds=Math.round(s.yearHours*3600/s.dist);
+  if(!Number.isFinite(seconds))return null;
+  const person=data===original?'I':'You';
+  const per=metric?'kilometer':'mile';
+  const clock=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  const long=seconds>=3600;
+  const time=long?Math.floor(seconds/3600)+'h '+String(Math.floor(seconds/60)%60).padStart(2,'0')+'m':clock;
+  const before=person+' averaged '+(metric||long?'':'a ');
+  const pace=time+(metric||long?' per ':' ')+per;
+  const after=' for the whole year.';
+  return {before,pace,after};
+}
+function splitLine(s){
+  const split=runningSplit(s);
+  if(!split)return '';
+  const {before,pace,after}=split;
+  // Anchor both halves to the runner so a fallback font can't overlap it.
+  const widths=size=>{
+    const prefix=widthOf(before,size,'serif'),suffix=widthOf(after.trimStart(),size,'serif');
+    measure.font='bold '+size+'px "Times New Roman", Times, serif';
+    return [prefix+measure.measureText(pace).width,suffix];
+  };
+  const gap=54,[left,right]=widths(36);
+  const size=Math.min(36,Math.floor(36*(710-gap)/(left+right)));
+  const [start,end]=widths(size),x=400+(start-end)/2;
+  const runner=`<g aria-hidden="true" transform="translate(${x+3} 433) scale(.53)" stroke-linecap="round" stroke-linejoin="round">${onFoot('running')}</g>`;
+  return `<g id="split" ${serif} font-size="${size}" fill="${ink}"><text x="${x-gap/2}" y="425" text-anchor="end">${before}<tspan font-weight="bold" fill="${blue}">${pace}</tspan></text>${runner}<text x="${x+gap/2}" y="425">${after}</text></g>`;
+}
+function headline(s,withAir){
+  const n=rate(s.annual), wide=n.length+(metric ? .6 : 0);
+  const size=Math.min(154,324/(.535*wide+.83));
+  const title=titleFor(withAir);
+  const scene=visitorArt(s.modes,data===original?'bay':data.scene);
+  const formula=fmt(s.dist)+' '+unit()+' ÷ '+fmt(s.yearHours)+' h';
+  return scene+label(38,67,title,fit(title,720,53,'serif'),serif)+
+    `<text x="34" y="219" fill="${ink}" font-weight="bold" font-size="${size}" letter-spacing="-${size*.06}">${n}<tspan dx="11" font-size="${size*.322}" letter-spacing="-2">${speed()}</tspan></text>`+
+    label(40,259,formula,fit(formula,248,28,'normal'),'letter-spacing="-.5"')+splitLine(s);
+}
+// Each ribbon connects a share of moving time to a share of distance.
+function ribbons(s){
+  if(!s.dist)return label(400,510,'No travel included',32,bold,'middle');
+  let top=40,bottom=40,shapes='',names='';
+  for(const m of s.modes){
+    const p=m.hours/s.hours,q=m.dist/s.dist,w=p*720,v=q*720;
+    shapes+=`<path d="M${top} 468 C${top} 522 ${bottom} 488 ${bottom} 542 H${bottom+v} C${bottom+v} 488 ${top+w} 522 ${top+w} 468Z" fill="${m.color}" fill-opacity=".43"/>
+      <rect x="${top}" y="426" width="${w}" height="42" fill="${m.color}"/>
+      <rect x="${bottom}" y="542" width="${v}" height="42" fill="${m.color}"/>`;
+    const band=(x,y,width,share)=>{
+      const suffix=fmt(100*share)+'%', full=m.name+' '+suffix;
+      if(width<widthOf(suffix,24)+12)return '';
+      return label(x+width/2,y,width>widthOf(full,24)+20?full:suffix,24,bold,'middle',m.color===yellow?ink:'white');
+    };
+    names+=band(top,455,w,p)+band(bottom,571,v,q);
+    top+=w;bottom+=v;
+  }
+  return shapes+names;
+}
+function nameLines(name){
+  // Fit long activity names without cutting off a word or crowding the hours column.
+  if(widthOf(name,20)<=154)return [name];
+  const words=name.split(/\s+/),parts=words.length>1?words:Array.from(name);
+  const join=words.length>1?' ':'';
+  let best=[name],width=widthOf(name,22);
+  for(let i=1;i<parts.length;i++){
+    const pair=[parts.slice(0,i).join(join),parts.slice(i).join(join)];
+    const longest=Math.max(...pair.map(n=>widthOf(n,22)));
+    if(longest<width){best=pair;width=longest}
+  }
+  return best;
+}
+function table(s){
+  let txt='',y=730;
+  const columns=[['ACTIVITY',40],['HOURS',339],[metric?'KM':'MILES',492],[speed().toUpperCase(),609],['+ '+speed().toUpperCase(),760]];
+  columns.forEach(([text,x],i)=>{txt+=label(x,715,text,23,bold+' letter-spacing=".8"',i?'end':'start')});
+  for(const m of s.modes){
+    const lines=nameLines(m.name);
+    const step=lines.length===2?64:s.modes.length<5?56:44;
+    const center=y+step/2;
+    txt+=`<path d="M40 ${y}H760" stroke="#c0c7c4" stroke-width="1.4"/><circle cx="53" cy="${center}" r="12" fill="${m.color}"/>`;
+    const fontSize=Math.min(...lines.map(n=>fit(n,154,lines.length>1?23:28)));
+    lines.forEach((line,i)=>{txt+=label(81,center+fontSize*.35+(i-(lines.length-1)/2)*24,line,fontSize,bold)});
+    const velocity=m.dist/m.hours,added=m.dist/s.yearHours,rounded=n=>n<.5?'<1':fmt(n);
+    const cells=[rounded(m.hours),rounded(m.dist),fmt(velocity,velocity<100?1:0),added<.005?'<0.01':'+'+fmt(added,2)];
+    cells.forEach((text,i)=>{
+      const size=fit(text,[90,140,104,138][i],28,i===3?'bold':'normal');
+      txt+=label(columns[i+1][1],center+size*.35,text,size,i===3?bold:'','end');
+    });
+    y+=step;
+  }
+  if(!s.modes.length){txt+=label(400,770,'Edit your numbers to add a trip.',28,'','middle');y+=64}
+  return {txt,height:Math.max(824,y+50)};
+}
+function poster(s,withAir){
+  const {txt,height}=table(s);
+  $('poster').setAttribute('viewBox','0 0 800 '+height);
+  const t=rate(s.annual)+' '+speed()+' across '+data.year+(withAir?'':' without flights');
+  const split=runningSplit(s);
+  const paceText=split?split.before+split.pace+split.after+' ':'';
+  const desc=paceText+fmt(s.dist)+' '+unit()+' in '+fmt(s.hours)+' hours of travel. '+s.modes.map(m=>
+    m.name+' '+fmt(m.hours)+' hours, '+fmt(m.dist)+' '+unit()+', averaging '+rate(m.dist/m.hours)+' '+speed()+', adds '+fmt(m.dist/s.yearHours,2)+' '+speed()).join('. ')+'.';
+  $('heading').textContent=titleFor(withAir);
+  $('summary').textContent=t+'. '+desc;
+  const credit=data===original?'Kiran Kling  /  2026 estimate':data.year+' estimate';
+  return `<title id="graphic-title">${esc(titleFor(withAir)+' · '+t)}</title><desc id="graphic-desc">${esc(desc)}</desc>
+    <rect width="800" height="${height}" fill="${paper}"/><g font-family="${type}" style="font-variant-numeric:tabular-nums">`+
+    headline(s,withAir)+
+    '<g transform="translate(0 56)">'+
+    label(40,416,'Time moving',27,bold)+label(760,416,s.hours?fmt(s.hours)+' h at '+rate(s.moving)+' '+speed():'0 h',27,'','end')+
+    ribbons(s)+label(40,617,'Distance',27,bold)+label(760,617,fmt(s.dist)+' '+unit(),27,'','end')+
+    '</g>'+txt+'<g class="export-credit">'+label(40,height-16,'kiran.earth/speed',23,serif+' font-style="italic"')+
+    label(760,height-16,credit,21,'','end')+'</g></g>';
+}
+function draw(){
+  const custom=data!==original;
+  const all=compute(data),hasAir=all.modes.some(m=>m.kind==='flying');
+  const withAir=$('fly').checked||!hasAir,s=withAir?all:compute(data,false);
+  $('poster').innerHTML=poster(s,withAir);
+  $('fly').disabled=!hasAir;
+  $('fly').parentElement.hidden=!hasAir;
+  $('mi').setAttribute('aria-pressed',!metric);
+  $('km').setAttribute('aria-pressed',metric);
+  $('again').hidden=!custom;
+  $('msg').hidden=true;
+  $('edit').textContent=custom?'Edit yours →':'Try yours →';
+}
+$('fly').onchange=draw;
+$('mi').onclick=()=>{metric=false;draw()};
+$('km').onclick=()=>{metric=true;draw()};
+$('again').onclick=()=>{data=original;$('fly').checked=true;draw();window.scrollTo(0,0)};
+function exportPNG(svg,width,height){
+  return new Promise((resolve,reject)=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=width;canvas.height=height;
+    const src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        canvas.getContext('2d').drawImage(img,0,0,width,height);
+        canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Image rendering failed')),'image/png');
+      }catch(error){reject(error)}
+      finally{URL.revokeObjectURL(src)}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(src);reject(new Error('Image loading failed'))};
+    img.src=src;
+  });
+}
+$('save').onclick=async()=>{
+  const copy=$('poster').cloneNode(true);
+  const height=2*copy.viewBox.baseVal.height;
+  copy.setAttribute('width','1600');copy.setAttribute('height',height);
+  try{
+    const png=await exportPNG(new XMLSerializer().serializeToString(copy),1600,height);
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(png);
+    link.download='my-speed-'+data.year+'.png';
+    document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+  }catch{
+    $('msg').hidden=false;
+    $('msg').textContent='This browser couldn’t save the image. You can also take a screenshot of the chart.';
+  }
+};
+// Edits remain in memory until the visitor applies them. Switching tabs never resets the draft.
+let draft,draftAir,draftMetric;
+const scaleFor=label=>draftMetric&&/\bmi\b|mph/i.test(label)?KM:1;
+function inputLabel(label){
+  return draftMetric?label.replace(/\bmi\b/ig,'km').replace('mph','km/h'):label;
+}
+function rowElement(row,i){
+  const box=document.createElement('div');
+  box.className='activity';box.dataset.index=i;
+  box.setAttribute('role','group');
+  box.setAttribute('aria-label','Activity '+(i+1));
+  const method=methods[row.method];
+  let j=0;
+  const groups=method.fields.map(group=>'<div class="fields" style="--cols:'+group.length+'">'+group.map(label=>{
+    const k=j++,value=+(row.values[k]*scaleFor(label)).toFixed(2);
+    return '<label>'+inputLabel(label)+'<input data-field="'+k+'" type="number" min="0" step="any" inputmode="decimal" value="'+(value||'')+'" placeholder="0"></label>';
+  }).join('')+'</div>').join('');
+  box.innerHTML=`<div class="activity-line">
+    <span class="dot" style="background:${row.color}"></span>
+    <input class="activity-name" aria-label="Activity ${i+1} name" placeholder="Activity name" maxlength="26" list="activities">
+    <button class="remove" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18m-12 0V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></svg></button>
+    </div>
+    <select class="method" aria-label="How to calculate activity ${i+1}">${Object.entries(methods).map(([id,m])=>'<option value="'+id+'">'+m.title+'</option>').join('')}</select>${groups}`;
+  box.querySelector('.activity-name').value=row.name;
+  box.querySelector('.method').value=row.method;
+  removeLabel(box,row,i);
+  return box;
+}
+function removeLabel(box,row,i){
+  const label='Remove '+(row.name.trim()||'activity '+(i+1));
+  const btn=box.querySelector('.remove');
+  btn.setAttribute('aria-label',label);
+  btn.title=label;
+}
+function renderRows(){
+  $('fields').replaceChildren(...draft.rows.map(rowElement));
+  validate();
+}
+function validate(){
+  let message='';
+  for(const [i,row] of draft.rows.entries()){
+    const box=$('fields').children[i],v=row.values;
+    const label=row.name.trim()||'Activity '+(i+1);
+    const bad=Array.from(box.querySelectorAll('[data-field]')).some(el=>!el.validity.valid);
+    const groups=methods[row.method].fields;
+    let start=0;
+    for(const fieldGroup of groups){
+      const values=v.slice(start,start+fieldGroup.length);
+      const active=['daily','speed'].includes(row.method)?values[0]>0:values.some(n=>n>0);
+      if(active&&!values.every(n=>n>0))message||='Complete the distance and time or speed for '+label+'.';
+      start+=fieldGroup.length;
+    }
+    if(bad||v.some(n=>!Number.isFinite(n)||n<0))message='Enter positive numbers or zero for '+label+'.';
+    if(row.method==='daily'&&v[0]>1440)message||='A day has at most 1,440 minutes.';
+    if(v.some(n=>n>0)&&!row.name.trim())message||='Give activity '+(i+1)+' a name.';
+  }
+  const full=compute(draft,true,draftMetric),s=draftAir?full:compute(draft,false,draftMetric);
+  if(full.hours>full.yearHours)message||='The total exceeds '+fmt(full.yearHours)+' hours. Check for overlapping time.';
+  if(!Number.isFinite(full.dist)||full.dist>9999999||full.modes.some(m=>!m.hours||m.dist/m.hours>9999))message||='Check the distance and hours for each activity.';
+  const hasAir=full.modes.some(m=>m.kind==='flying');
+  $('flight-note').hidden=draftAir||!hasAir;
+  if(!s.dist&&hasAir&&!draftAir)message||='Turn flights on or enter another activity.';
+  $('live').textContent=message?'—':rate(s.annual)+(draftMetric?' km/h':' mph');
+  $('problem').hidden=!message;
+  $('problem').textContent=message;
+  $('apply').disabled=!!message||!s.dist;
+  return !$('apply').disabled;
+}
+function loadExample(empty){
+  draft.rows=empty?draft.rows.map(row=>({...row,values:row.values.map(()=>0)})):structuredClone(original.rows);
+  draftAir=true;
+  renderRows();
+  $('hint').textContent=empty?'Your activities are still here. Fill in the ones you want to count.':'Kiran’s estimates are loaded. Edit any number or activity to make it yours.';
+}
+function focusRow(index,field){
+  const box=$('fields').children[index];
+  if(!box){$('add').focus();return}
+  box.querySelector(field).focus({preventScroll:true});
+  box.scrollIntoView({block:'center'});
+}
+function addRow(){
+  const used=new Set(draft.rows.map(r=>r.color));
+  const color=colors.find(c=>!used.has(c))||colors[draft.rows.length%colors.length];
+  const i=draft.rows.push({name:'',color,method:'total',values:[0,0]})-1;
+  $('fields').append(rowElement(draft.rows[i],i));
+  validate();
+  focusRow(i,'.activity-name');
+}
+$('add').onclick=addRow;
+$('clear').onclick=()=>loadExample(true);
+$('defaults').onclick=()=>loadExample(false);
+$('edit-units').onchange=()=>{draftMetric=$('edit-units').value==='km';renderRows()};
+$('fields').onclick=e=>{
+  const remove=e.target.closest('.remove');
+  if(!remove)return;
+  const i=Number(remove.closest('.activity').dataset.index);
+  draft.rows.splice(i,1);
+  renderRows();
+  const next=$('fields').children[Math.min(i,draft.rows.length-1)];
+  (next?.querySelector('.remove')||$('add')).focus({preventScroll:true});
+};
+$('fields').oninput=e=>{
+  const input=e.target, box=input.closest('.activity');
+  if(!box || input.matches('select'))return;
+  const i=Number(box.dataset.index),row=draft.rows[i];
+  if(input.matches('.activity-name')){
+    row.name=input.value;
+    removeLabel(box,row,i);
+  }else if(input.hasAttribute('data-field')){
+    const k=Number(input.dataset.field);
+    row.values[k]=Number(input.value)/scaleFor(methods[row.method].fields.flat()[k]);
+  }
+  if(kindOf(row.name)==='flying')draftAir=true;
+  validate();
+};
+// Preserve annual totals when changing the way an activity is entered.
+$('fields').onchange=e=>{
+  if(!e.target.matches('.method'))return;
+  const box=e.target.closest('.activity'),i=Number(box.dataset.index),row=draft.rows[i];
+  const days=daysIn(draft.year);
+  const [d,h]=methods[row.method].sum(row.values,days),speed=h?d/h:0;
+  const n=['meters','trips','commute'].includes(row.method)&&row.values[1]?row.values[1]:1;
+  const values={total:[d,h],speed:[d,speed],daily:[h*60/days,speed],trips:[d/n,d?n:0,h*60/n],
+    meters:[d*KM*1000/n,d?n:0,h*60/n],commute:[d/(2*n),d?n:0,h*60/n,0,0,0,0]};
+  row.method=e.target.value;
+  row.values=values[row.method];
+  box.replaceWith(rowElement(row,i));
+  $('fields').children[i].querySelector('.method').focus({preventScroll:true});
+  validate();
+};
+function showPrompt(active){
+  const selection=window.getSelection();
+  if(selection && $('prompt-text').contains(selection.anchorNode))selection.removeAllRanges();
+  $('inputs').hidden=active;
+  $('prompt-panel').hidden=!active;
+  $('numbers-mode').setAttribute('aria-pressed',!active);
+  $('prompt-mode').setAttribute('aria-pressed',active);
+  $('copy-status').textContent='';
+  $('editor').scrollTop=0;
+}
+$('numbers-mode').onclick=()=>showPrompt(false);
+$('prompt-mode').onclick=()=>showPrompt(true);
+$('copy-prompt').onclick=async()=>{
+  const prompt=$('prompt-text');
+  try{
+    await navigator.clipboard.writeText(prompt.textContent);
+    $('copy-status').textContent='Prompt copied.';
+  }catch{
+    // Local previews or browser privacy settings can block clipboard access.
+    if(!$('editor').open || $('prompt-panel').hidden)return;
+    window.getSelection().selectAllChildren(prompt);
+    $('copy-status').textContent='Text selected. Use Copy on your device.';
+  }
+};
+$('prompt-year').textContent=visitorYear;
+$('prompt-hours').textContent=fmt(daysIn(visitorYear)*24);
+function openEditor(){
+  if($('editor').open)return;
+  showPrompt(false);
+  draft=structuredClone(data);
+  draft.year=visitorYear;
+  // Give people following the direct calculator link a quick start with empty totals.
+  const quickStart=data===original&&location.hash==='#try';
+  if(quickStart)draft.rows=['Walking','Driving','Flying'].map((name,i)=>({name,method:'total',color:[yellow,red,blue][i],values:[0,0]}));
+  draftAir=$('fly').checked||$('fly').disabled;
+  draftMetric=metric;
+  $('formtitle').textContent='Your '+visitorYear+' in motion';
+  $('person').value=draft.name;
+  $('scene').value=draft.scene;
+  $('edit-units').value=metric?'km':'mi';
+  $('hint').textContent=quickStart?'Fill in the activities you do. Rename or add any others. Leave unused ones blank.':data===original
+    ?'Start with Kiran’s estimates or clear them. Rename any activity and choose how to count it.'
+    :'Rename, add or remove activities. Your numbers stay on this device.';
+  renderRows();
+  $('editor').showModal();
+  $('editor').scrollTop=0;
+}
+$('edit').onclick=openEditor;
+$('close').onclick=()=>$('editor').close();
+$('inputs').onsubmit=event=>{
+  event.preventDefault();
+  if(!validate())return;
+  draft.name=$('person').value.trim();
+  draft.scene=$('scene').value;
+  data=draft;
+  metric=draftMetric;
+  $('fly').checked=draftAir;
+  $('editor').close();
+  draw();
+  window.scrollTo(0,0);
+};
+draw();
+// Social posts can link directly to the calculator. No name or results enter the URL.
+if(location.hash==='#try')openEditor();
+window.addEventListener('hashchange',()=>{if(location.hash==='#try')openEditor()});
+</script>
+</body>
+</html>
