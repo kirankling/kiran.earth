@@ -66,9 +66,11 @@ body:has(dialog[open]){overflow:hidden}
 .formhead{padding-bottom:8px}
 .formhead h2{margin:0;font:700 28px "Times New Roman",Times,serif;letter-spacing:-.6px}
 #close{font-size:28px;line-height:1;min-width:44px;text-align:right}
-#numbers-mode,#prompt-mode{font-size:14px}
-#prompt-mode{display:block;margin:0 auto 8px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-#prompt-mode:hover,#numbers-mode:hover{text-decoration-thickness:2px}
+#numbers-mode{font-size:14px}
+#numbers-mode:hover{text-decoration:underline;text-underline-offset:3px}
+#prompt-mode{width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 0 15px;background:#e8f3f8;color:#143a53;font-size:15px;text-align:left}
+#prompt-mode span{margin-left:auto;font-size:19px;line-height:1}
+#prompt-mode:hover{background:#d5eaf3}
 #prompt-intro{margin:12px 0 16px;font-size:15px}
 #prompt-text{border-left:3px solid var(--blue);padding:0 0 0 15px;margin:0 0 18px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 #prompt-panel footer{gap:10px;flex-wrap:nowrap}
@@ -115,7 +117,7 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 .subhead{margin-bottom:4px}
 #options{font-weight:500}
 #extras{border-top:1px solid var(--rule)}
-#inputs footer{padding:14px 0 4px}
+#inputs footer{padding:14px 0 16px}
 
 @media(max-width:570px){
  header{padding:5px 0 9px}
@@ -132,6 +134,7 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
  .result-line{font-size:15px}
 }
 @media(max-width:370px){
+ #prompt-mode{font-size:14px;gap:6px;padding-inline:8px}
  .brand{font-size:27px}
  .formhead h2{font-size:24px}
  .actions{font-size:13px}
@@ -220,6 +223,11 @@ header{border-bottom:1px solid #c9d3d9;gap:14px;padding:6px 0}
 <button type="button" class="link" id="numbers-mode" aria-controls="inputs" hidden>← Enter your numbers</button>
 </div>
 <form id="inputs" autocomplete="off" novalidate>
+  <button id="prompt-mode" type="button" aria-controls="prompt-panel">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>
+    Claude Code or Codex prompt
+    <span aria-hidden="true">→</span>
+  </button>
   <div class="identity">
     <label>Name<input type="text" id="person" maxlength="36" autocomplete="given-name"></label>
     <label>Units<select id="edit-units"><option value="mi">Miles</option><option value="km">Kilometers</option></select></label>
@@ -240,10 +248,7 @@ header{border-bottom:1px solid #c9d3d9;gap:14px;padding:6px 0}
     <div class="result-line"><strong id="live" aria-live="polite"></strong><button class="primary" id="apply">See my year →</button></div>
   </footer>
 </form>
-<button id="prompt-mode" class="link" type="button" aria-controls="prompt-panel">Get the Claude Code or Codex prompt ↗</button>
-<datalist id="activities">
-  <option>Flying</option><option>Driving</option><option>Walking</option><option>Running</option><option>Biking</option><option>Train</option><option>Subway</option><option>Hiking</option><option>Swimming</option><option>Skiing</option><option>Rowing</option>
-</datalist>
+<datalist id="activities"></datalist>
 <section id="prompt-panel" aria-label="Prompt for Claude Code or Codex" hidden>
 <p id="prompt-intro">Paste this into Claude Code or Codex to build your own page. The prompt contains no calculator entries.</p>
 <div id="prompt-text">How fast did I go in <span id="prompt-year">2026</span>, including the time I spent asleep? Build me a phone-friendly page inspired by https://kiran.earth/speed/ using my own data.
@@ -287,17 +292,6 @@ const original={year:2026,name:'',scene:'auto',rows:[
 ].map((r,i)=>({...r,color:colors[i]}))};
 let data=original, metric=false;
 const unit=()=>metric?'km':'mi', speed=()=>metric?'km/h':'mph';
-const kinds=[
-  ['flying',/\b(flights?|flying|fly|air|airplanes?|planes?|aviation|airline|airfare)\b/i],
-  ['rail',/\b(rail|trains?|subway|metro|tram|transit|bart|tube|railway)\b/i],
-  ['biking',/bik|cycl|pedal/i],['running',/\brun|jog|marathon|sprint/i],
-  ['hiking',/hik|trek|backpack/i],['skiing',/\bski|snowboard/i],
-  ['walking',/walk|on foot|stroll/i],['swimming',/swim/i],
-  ['rowing',/\brow|scull|paddl|kayak|canoe/i],
-  ['driving',/driv|\b(car|cars|road|taxi|uber|lyft|truck|commute|bus|rideshare)\b/i]
-];
-const kindOf=name=>kinds.find(([,pattern])=>pattern.test(name))?.[0]||'other';
-
 // Values use miles and hours internally, except for explicitly labeled meters and minutes.
 const methods={
   total:{title:'Annual distance and hours',fields:[['Total mi','Total hours']],
@@ -323,6 +317,49 @@ function compute(profile,withAir=true,inKm=metric){
   const dist=modes.reduce((s,m)=>s+m.dist,0),hours=modes.reduce((s,m)=>s+m.hours,0);
   return {modes,dist,hours,annual:dist/yearHours,moving:hours?dist/hours:0,days,yearHours};
 }
+// Specific names come first: a "motorcycle commute" should not match "cycle" or "commute".
+// Only these fixed keys (never a visitor's text) are used to choose SVG illustrations.
+const activities=[
+  ['flying','Flying',/\b(flights?|fly|flying|air|airplanes?|aircraft|planes?|aviation|airlines?|airfare|jets?(?! ski)|piloting)\b/],
+  ['subway','Subway',/\b(subways?|metros?|underground|bart|tube|mta|mrt|mtr|subte|u bahn)\b/],
+  ['tram','Tram',/\b(trams?|street ?cars?|light rail|trolleys?|cable cars?)\b/],
+  ['ferry','Ferry',/\b(ferry|ferries|water taxis?|water bus)\b/],
+  ['bus','Bus',/\b(buses|busses|bus|shuttles?|coaches|coach|greyhound)\b/],
+  ['rail','Train',/\b(rails?|trains?|railways?|railroads?|amtrak|caltrain|eurostar|shinkansen|transit|lirr|metrolink|commuter rail)\b/],
+  ['taxi','Taxi',/\b(taxis?|cabs?|uber|lyft|ride ?shar(?:e|es|ing)|ride ?hailing)\b/],
+  ['truck','Truck',/\b(trucks?|trucking|pick ?up truck|lorry|semi)\b/],
+  ['moped','Moped',/\b(mopeds?|vespas?|motor ?scooters?)\b/],
+  ['scooter','Scooter',/\b((?:(?:e|kick|electric) ?)?scooters?|scootering)\b/],
+  ['motorcycle','Motorcycling',/\b(motor ?(?:cycl(?:e|es|ing)|bik(?:e|es|ing))|moto|motocross|dirt ?bikes?)\b/],
+  ['wheelchair','Wheelchair',/\b(wheel ?chairs?|wheeling|power ?chairs?)\b/],
+  ['dogwalking','Dog walking',/\b(dogs?|pupp(?:y|ies)|dogwalk(?:ing|s)?)\b/],
+  ['horseback','Horseback riding',/\b(horses?|horseback|horse ?riding|equestrian|ponies|pony)\b/],
+  ['skateboarding','Skateboarding',/\b((?:skate|long) ?board(?:s|ing)?|sk8)\b/],
+  ['iceskating','Ice skating',/\b((?:ice|figure|speed) ?skat(?:es?|ing)|ice hockey|hockey)\b/],
+  ['skating','Roller skating',/\b((?:(?:roller|inline|in line) ?)?skat(?:es?|ing)|roller ?blad(?:es?|ing)|roller derby)\b/],
+  ['snowboarding','Snowboarding',/\bsnow ?board(?:s|ing)?\b/],
+  ['sailing','Sailing',/\b(sail(?:s|ing|boats?)?|yachts?|yachting|catamarans?)\b/],
+  ['kayaking','Kayaking',/\bkayak(?:s|ing)?\b/],
+  ['canoeing','Canoeing',/\bcanoe(?:s|ing)?\b/],
+  ['paddleboarding','Paddleboarding',/\b(paddle ?board(?:s|ing)?|sup|supping|stand up paddling)\b/],
+  ['surfing','Surfing',/\b(surf(?:s|ing|boards?)?|bodyboarding|windsurfing|kitesurfing)\b/],
+  ['boating','Boating',/\b(boat(?:s|ing)?|motor ?boats?|speed ?boats?|power ?boats?|cruises?|cruising|ships?|jet ?ski(?:s|ing)?|water ?ski(?:s|ing)?)\b/],
+  ['skiing','Skiing',/\b(ski(?:s|ing|ed|ers?)?|snowshoeing|nordic)\b/],
+  ['biking','Biking',/\b((?:(?:mountain|road|e|hand) ?)?bik(?:e|es|ing)|cycl(?:e|es|ing|ist|ists)|bicycl(?:e|es|ing)|hand ?cycl(?:e|ing)|mtb|bmx|pedal(?:ing|ling)?|peloton)\b/],
+  ['running','Running',/\b(run(?:s|ning|ner)?|jog(?:s|ging)?|(?:ultra)?marathons?|sprints?|sprinting|treadmill|5k|10k)\b/],
+  ['hiking','Hiking',/\b(hik(?:e|es|ing)|trek(?:s|king)?|backpack(?:ing)?|mountaineering)\b/],
+  ['walking','Walking',/\b(walk(?:s|ing)?|on foot|foot|steps?|stroll(?:s|ing)?)\b/],
+  ['swimming','Swimming',/\b(swim(?:s|ming)?|swam|pool laps|open water)\b/],
+  ['rowing','Rowing',/\b(row(?:s|ing|er)?|scull(?:s|ing)?|paddl(?:e|ing)|crew|erg(?:ing)?)\b/],
+  ['driving','Driving',/\b(driv(?:e|es|ing)|drove|cars?|carpool(?:ing)?|vans?|road|commut(?:e|es|ing)|rv|automobiles?|automotive)\b/]
+];
+function kindOf(name){
+  const words=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  return activities.find(([,label])=>label.toLowerCase()===words)?.[0]||
+    activities.find(([,,pattern])=>pattern.test(words))?.[0]||'other';
+}
+const suggestions=activities.map(([,label])=>label).sort();
+$('activities').replaceChildren(...suggestions.map(name=>new Option(name,name)));
 // The artwork, labels and chart share one coordinate system, including the saved PNG.
 function bay(plane) {
   const cables=[400,666].map((x,i)=>{
@@ -405,6 +442,185 @@ function bay(plane) {
       <path d="M78 29h40m-406-21h165M-75 14H45m121-6h50" stroke="${paper}" stroke-width="3"/>
     </g></g>`;
 }
+// Road and street transit, facing right with the tires on y=0.
+function roadActivity(kind,color){
+  const tire=(x,r)=>dot(x,-r,r)+dot(x,-r,r*.53,'#a8cedb')+dot(x,-r,r*.23);
+  const helmet=(x,y)=>at(x,y,1,dot(1,1,9,skin)+p('M-9 4Q-13-11 0-11Q10-11 12-1H2L-2 6Z')+
+    p('M4 0H13L10 4H5Z')+line('M-5-5l6-2',paper,2));
+  switch(kind){
+    case 'wheelchair':
+      return line('M-26-55l7 31h32l10 17h9',ink,5)+dot(16,-7,7)+dot(16,-7,3,paper)+
+        dot(-5,-72,9,skin)+p('M-16-72q1-17 18-9l4 7h-13l-7 6Z')+
+        p('M-18-31l1-29q11-6 18 0l-1 25Z',color)+
+        line('M-10-34h25l10 20h8',ink,9)+
+        '<circle cx="-14" cy="-22" r="20" fill="none" stroke="'+ink+'" stroke-width="4"/>'+
+        line('M-34-22H6M-14-42v40m-14-34L0-8M-28-8L0-36','#638b9e',2)+dot(-14,-22,5)+
+        line('M-12-54l12 9-8 10',skin,6);
+    case 'taxi':
+      return p('M-78-10v-20l27-5 17-20h37l27 20 38 6 11 9v10Z',color)+
+        p('M-42-36l12-14h11v14Zm29 0v-14H1l21 14ZM-79-15H80v6H-79Z')+
+        p('M-27-55l2-9h20l3 9Z',yellow)+line('M-22-60h14',ink,3)+
+        p('M-26-30h55v10h-55Z',paper)+
+        [-26,-16,-6,4,14,24].map(x=>p('M'+x+'-30h5v5h-5Zm5 5h5v5h-5Z')).join('')+
+        line('M68-25h5',paper,4)+tire(-49,13)+tire(49,13);
+    case 'bus':
+      return p('M-59-63l5-6h61l9 6Z')+p('M-82-11v-45q0-8 9-8H64q10 0 13 9l6 23v20Z',color)+
+        p('M-76-54H33v21H-76ZM38-54H57v42H38ZM62-54h11l6 21H62ZM-82-15H83v5H-82Z')+
+        line('M-55-55v24m22-24v24m22-24v24m22-24v24',color,4)+
+        line('M-80-28H34m26 0h21M47-51v33',paper,3)+
+        p('M39-61h26v4H39Zm34 36h10v6H73Zm-155 0h6v6h-6Z',yellow)+tire(-52,12)+tire(22,12);
+    case 'tram':
+      return line('M-18-64L-34-77L-9-89L17-76L1-64M-27-90H9',ink,3)+
+        p('M-81-63Q-81-70-67-70H67Q81-70 81-63Z')+p('M-75-63H75v48l-10 6H-65l-10-6Z',color)+
+        p('M-69-58H69v23H-69ZM-64-12H62v5H-64Z')+
+        line('M-50-59v26m20-26v26m20-26v26m20-26v26m20-26v26m20-26v26M-74-32H74','#ffe7b7',4)+
+        p('M-26-28h52v10h-52Z','#ffe7b7')+dot(69,-23,4,yellow)+
+        tire(-44,8)+tire(-25,8)+tire(25,8)+tire(44,8)+line('M-87-1H87',ink,2);
+    case 'truck':
+      return p('M-79-12v-25h56v-22H8q9 0 29 22l35 4q8 1 8 8v13Z',color)+
+        p('M-18-54H-3v17H-18ZM2-54h7l20 17H2ZM-80-39h54v5h-54Zm-2 22H83v7H-82Z')+
+        line('M-18-31h8m14 0h7M-21-48H-8',paper,3)+p('M66-30h14v8H66Zm-145-1h6v9h-6Z',yellow)+
+        tire(-51,15)+tire(49,15);
+    case 'motorcycle':
+      return tire(-41,17)+tire(41,17)+line('M-41-17L0-21L24-43M41-17L21-53H12',ink,6)+
+        p('M-54-42l40 3 20-10h24l9 10-12 7-17 20h-24l-18-19Z',color)+
+        p('M-49-42h48l-8 8h-24ZM20-48l8-10 5 10Z')+p('M26-43h10l3 5h-9Z',paper)+
+        line('M-52-23l36 12 11-1',ink,5)+line('M-12-44L6-34-5-17h9',ink,9)+
+        p('M-23-46Q-20-72 9-74l5 13-20 20Z',color)+
+        line('M4-65l7 12 12 1',skin,7)+helmet(14,-77);
+    case 'moped':
+      return tire(-32,12)+tire(32,12)+line('M32-12L20-55H10',ink,5)+
+        p('M-46-17q0-19 17-19h20l13 17h11l6-35h9l-4 25q14-1 20 11H26l-5 6H-5l-9-5Z',color)+
+        p('M-37-41h34l3 7h-40Zm54-17h12v8H17Z')+dot(30,-54,4,yellow)+
+        line('M-16-45L6-39 3-21h8',ink,9)+p('M-24-46l5-27 15 1-1 28Z',color)+
+        line('M-9-66l9 12 17-1',skin,6)+helmet(-8,-81);
+    case 'scooter':
+      return tire(-22,7)+tire(28,7)+line('M-22-8h42l6-9-5-46H11',ink,5)+
+        line('M-18-9h36m6-14-2-25',color,4)+line('M-5-44L-20-22-43-12',shade,7)+
+        line('M-6-45l9 16-3 15',skin,7)+line('M-4-44l-10 14m10-14 7 13',ink,10)+
+        line('M-43-14l4 7M-2-13H8',ink,5)+p('M-15-45l6-28 15 2-3 29Z',color)+
+        line('M1-67l5 10 14-5',skin,6)+helmet(2,-81);
+    default:return '';
+  }
+}
+
+// All figures face right and meet the path at y=0.
+function recreationActivity(kind,color){
+  const helmet=(x,y)=>at(x,y,1,dot(1,0,8,skin)+p('M-9 1Q-10-11 1-10Q9-10 10-2L0-3-4 4Z'));
+  if(kind==='skateboarding'){
+    return dot(-23,-4,4)+dot(22,-4,4)+line('M-37-13l8 4h57l8-5',ink,4)+
+      line('M-5-40l-16 11 3 15M-4-40l21 10-2 16',ink,9)+
+      line('M-21-13h11m22 0h12',paper,4)+line('M1-62l-20 11-16-4',shade,6)+
+      p('M-16-39L-4-65Q6-70 14-60L2-36Z',color)+helmet(11,-71)+
+      line('M8-59l11 14 18-8',skin,6);
+  }
+  if(kind==='skating'||kind==='iceskating'){
+    const ice=kind==='iceskating';
+    const skate=p('M-8-17H2l2 5 9 2v4H-8Z')+(ice?
+      line('M-7-6v4h18l4-2M7-6v4m-14 0h-5',ink,3):
+      [-6,2,10].map(x=>dot(x,-3.5,3.5)).join(''));
+    const back=ice?line('M-6-37L-52-39',ink,8):line('M-10-36l-8 15-22-4',shade,8);
+    const head=ice?dot(18,-70,8,skin)+dot(8,-75,6)+p('M9-67q0-20 18-8l-9 2-5 9Z'):helmet(18,-59);
+    return back+'<g transform="translate('+(ice?'-50 -25) rotate(-19)':'-44 -12) rotate(-27)')+'">'+skate+'</g>'+
+      line(ice?'M-4-37L8-13':'M-10-36l23 7-5 16',ice?ink:skin,8)+at(8,0,1,skate)+
+      line(ice?'M11-59l-20 1-20-9':'M10-52l-17 1-20 9',shade,6)+
+      (ice?p('M-23-32L4-31l14-31-12-3-16 24Z',color):
+        line('M-14-28l4-8 13 4',ink,11)+p('M-20-39L6-56l13 5-24 19Z',color))+
+      head+line(ice?'M11-58l18 2 18-9':'M10-51l13 12 15-10',skin,6);
+  }
+  if(kind==='snowboarding'){
+    return line('M-53-9q6 6 15 6h72q12 0 19-9',ink,6)+
+      line('M-6-35l-19 12 6 14m13-26 25 8-4 18',ink,11)+
+      line('M-23-8h12m22 0h12',color,5)+
+      line('M5-56l-23 4-16 11M6-54l15 14 17-3',color,9)+dot(-35,-40,5)+dot(39,-43,5)+
+      p('M-23-35L-5-59Q4-66 15-57L3-29Z',color)+
+      dot(11,-68,11)+dot(7,-80,4,color)+p('M4-72h21l-5 8H8Z',yellow)+line('M6-74h17',paper,2);
+  }
+  if(kind==='horseback'){
+    const coat='#a14e2c';
+    return p('M-30-51Q-50-65-59-45Q-67-32-79-34Q-60-20-49-41Q-42-50-32-40Z')+
+      line('M-27-35l6 13-16 14m58-30 22 13-8 12',ink,7)+
+      line('M-32-40l-8 19-16 15M18-39l3 20 12 15',coat,8)+
+      line('M-57-4l7 1m81 0h8m-5-8 6 2m-79 3h6',ink,6)+
+      p('M-42-34Q-48-57-28-57L1-53l21-8 17-15 8 4 6-6-1 11 16 17-8 7-16-8-8 5Q31-24 6-28L-28-31Z',coat)+
+      p('M7-55l28-23 10 4 1 5-8-1-13 18ZM-25-55l30-2 1 14h-26Z')+
+      dot(52,-61,2)+line('M57-55l-5 7q-21-1-30-17m1 2-5 13',ink,2)+
+      p('M-19-57l15-26 14 4-10 25Z',color)+helmet(7,-88)+
+      line('M5-75l4 10 13 1',skin,6)+line('M-9-55l18 7-5 15',paper,7)+line('M6-39l-3 9h7',ink,6);
+  }
+  if(kind==='dogwalking'){
+    return at(-38,0,1,onFoot('walking',color))+
+      line('M-18-45Q12-33 47-24',ink,2.5)+
+      line('M17-21l8 9-9 9m31-18 5 12 9 6',ink,6)+
+      line('M17-22L6-4m39-15-5 15M16-23Q1-22 4-34',shade,6)+
+      p('M10-16Q7-29 23-27L43-26l9-12h11l1 6 11 2-4 7-10 1-10 11-32-3Z','#c87534')+
+      p('M49-36q9-6 7 5l-9 6Zm22 4h6l-2 5h-4ZM4-5h9v5H4Zm33 0h10v5H37Z')+
+      dot(61,-33,1.7)+line('M44-28l10 8',color,4);
+  }
+  return '';
+}
+
+// Waterline at y=0. The activity color follows the corresponding Sankey ribbon.
+function waterActivity(kind,color){
+  const wake=line('M-91 1h48m9 5H9m25-5h45',paper,3);
+  const cap=(x,y)=>at(x,y,1,dot(0,0,7,skin)+p('M-8 1q0-12 12-8l9 6H-2l-4 4Z'));
+  switch(kind){
+    case 'ferry':
+      return line('M21-53v-22m-7 9h14',ink,3)+p('M20-74L5-71l15 5Z',color)+
+        p('M-43-43l-6-22h19l7 22Z')+p('M-46-57h18l2 8h-18Z',color)+
+        p('M-69-16v-18h14v-15H9v-9h42l-5 21h17v21Z',paper)+
+        p('M-52-45H3v8h-55ZM13-54h32l-2 10H13ZM-64-31H58v9H-64Z')+
+        line('M-55-46v9m13-9v9m13-9v9m13-9v9M27-54v10M-52-31v9m15-9v9m15-9v9m15-9v9m15-9v9m15-9v9m15-9v9',paper,4)+
+        line('M7-59h45M-70-34H64',ink,3)+p('M-79-19H83L64 0H-69Z',color)+
+        p('M-74-7H71L64 0H-69Z')+dot(60,-14,3,paper)+wake;
+    case 'sailing':
+      return line('M-4-13V-87M-46-20H-4',ink,3)+p('M-5-87l-17 5 17 3Z',color)+
+        p('M-7-78Q-34-47-48-22H-7Z',color)+p('M-26-53l-6 8h25v-8Z',paper)+
+        p('M0-80L46-17H0Z')+p('M3-70L39-20H3Z',paper)+p('M3-33h26l5 7H3Z',color)+
+        p('M-56-15L56-16 38 0H-41Z')+line('M-46-11H44',paper,3)+
+        line('M-72 1h44M-9 5h38m9-5h20',paper,3);
+    case 'kayaking':
+      return p('M-35-9q8-14 31-8l23 3 16 7Z')+
+        p('M-19-11l8-29 13 3-4 27Z',color)+cap(-2,-46)+
+        line('M-9-33l-11 6 6-14',shade,6)+
+        p('M-86-13Q-12-7 86-14L55-1Q0 3-62-1Z',color)+
+        p('M-72-5Q4-1 71-8L55 0H-60Z')+line('M-84 1h45m14 5h30m48-6h26',paper,3)+
+        line('M-35-56L42-1',ink,3)+p('M-31-52l-16-5-11-12 16 2 12 12ZM29-9l6-4 20 12-2 8-16-4Z')+
+        line('M-3-34L3-21H15',skin,6);
+    case 'canoeing':
+      return p('M-69-18H73L46-7h-97Z')+p('M-19-16l6-30 15 1-3 30Z',color)+cap(-4,-52)+
+        line('M-10-41L8-49l11 1',shade,6)+
+        p('M-87-30Q-50-10 87-30Q74-2 54 0H-54Q-77-4-87-30Z',color)+
+        line('M-87-30Q-50-10 87-30',ink,4)+p('M-71-7Q-2 0 70-7L54 0H-54Z')+
+        line('M-88 1h50m-7 5h40m34-6h48',paper,3)+
+        line('M14-50h10m-5 0L9-4',ink,3)+p('M6-12h9L14 6H1Z')+
+        line('M-7-39l6 12 15-2',skin,6);
+    case 'paddleboarding':
+      return p('M-69-6H42L68-10Q58 1 30 1H-49Z')+line('M-64-7H43',color,4)+
+        line('M-8-39l-8 12 4 17M-5-38l15 12-3 16',skin,7)+
+        line('M-11-10h7M6-10h8M-9-41l-7 12m10-11 12 10',ink,8)+
+        line('M2-60l15-6 12 3',shade,6)+p('M-17-40l12-28 15 5-8 26Z',color)+cap(6,-74)+
+        line('M25-64h10m-5 0L15-1',ink,3)+p('M13-14h9L21 6H8Z')+
+        line('M1-59l7 15 16 6',skin,6)+line('M-83 1h39m19 6H1m36-5h24',paper,3);
+    case 'surfing':
+      return p('M-88 2Q-47-66-10-47Q-41-42-22-23L48 1Z','#165f84')+
+        p('M-78-7Q-38-67-9-45Q-37-51-62-9ZM-71 0Q-40-39-37-27Q-50-23-53 0Z',paper)+
+        line('M-10-38L-6-24-21-13M-4-36L17-28 12-9',skin,7)+
+        line('M-12-40l6 14m1-11 14 6',ink,10)+
+        line('M4-55L-20-52-40-39',shade,6)+p('M-16-41L4-62l13 10-18 21Z',color)+
+        dot(16,-65,8,skin)+p('M6-65q2-17 19-5l-12 4-7 8Z')+line('M10-53L28-43 48-46',skin,6)+
+        p('M-48-20Q14-5 68-13Q48 6-4-3Z')+p('M-39-18L23-7 58-10Q40-2 2-6Z',paper)+
+        line('M-87 1h41m-4 6h57m17-6h43M-53-16l-15-9m13-2-4-8',paper,3);
+    case 'boating':
+      return line('M-91-2h51m-26-6-13-7m21 9-4-13',paper,4)+
+        p('M-63-4v-21h18l4 21Z')+cap(-8,-41)+p('M-23-16l5-19 14 1 2 18Z',color)+
+        line('M-11-31l11 8 13-5',skin,6)+p('M6-18l7-22 28 18Z')+p('M13-24l3-10 14 10Z','#a0cede')+
+        p('M-49-20L82-27Q61-1 25 0H-44Z',color)+p('M-49-20L82-27 73-19-48-13Z',paper)+
+        p('M-46-7L60-11Q49-1 25 0H-44Z')+wake;
+    default:return '';
+  }
+}
+
 const p=(d,c=ink)=>'<path fill="'+c+'" d="'+d+'"/>';
 const line=(d,c=ink,w=3)=>'<path fill="none" stroke="'+c+'" stroke-width="'+w+'" d="'+d+'"/>';
 const dot=(x,y,r,c=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
@@ -437,11 +653,25 @@ function visitorArt(modes,scene='auto'){
   }
   const has=k=>active.has(k);
   const color=k=>/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(active.get(k)?.color)?active.get(k).color:blue;
-  const water=has('rowing')||has('swimming');
-  const land=['driving','walking','running','biking','hiking','skiing']
-    .filter(has).sort((a,b)=>active.get(b).hours-active.get(a).hours);
-  if(scene==='auto')scene=water?'coast':has('hiking')||has('skiing')||has('biking')||has('running')?'mountains':'city';
-  const shore=scene==='coast',snow=has('skiing');
+  // Each pair describes the native footprint (width, height) of an illustration.
+  // Keep the colors of the most-used activities when a visitor enters several aliases.
+  const roadSizes={
+    driving:[206,56],walking:[62,86],running:[90,86],biking:[116,84],hiking:[84,86],skiing:[130,68],
+    bus:[170,70],tram:[182,92],truck:[170,60],motorcycle:[120,88],moped:[98,92],scooter:[98,92],
+    taxi:[164,65],wheelchair:[76,84],skateboarding:[84,82],skating:[122,70],iceskating:[132,81],
+    snowboarding:[118,84],horseback:[164,99],dogwalking:[158,86]
+  };
+  const seaSizes={
+    rowing:[442,67],swimming:[174,36],ferry:[190,78],sailing:[152,90],kayaking:[176,70],
+    canoeing:[184,62],paddleboarding:[174,84],surfing:[182,77],boating:[190,51]
+  };
+  const ranked=sizes=>Object.keys(sizes).filter(has).sort((a,b)=>active.get(b).hours-active.get(a).hours);
+  const land=ranked(roadSizes),boats=ranked(seaSizes),water=boats.length>0;
+  const snow=['skiing','snowboarding','iceskating'].some(has);
+  const mountains=snow||['hiking','biking','running','horseback'].some(has);
+  if(scene==='auto')scene=water?'coast':mountains?'mountains':'city';
+  const shore=scene==='coast',railway=has('rail')||has('subway');
+  const mark=(kind,svg)=>'<g data-activity="'+kind+'">'+svg+'</g>';
   const pine=(x,y,k,c)=>at(x,y,k,p('M0-80l15 34H9l12 22h-8L28-3H3v5h-6v-5h-25l15-21h-8l12-22h-6Z',c));
   const range=p('M360 284l61-49 17 1 36-30 59 41 60-37 42 29 53-51 123 74v46H360','#b0cfdb')+
     p('M370 283l91-44 17 3 36-15 85 38 81-35 42 13 80-20v80H370','#79a7ba');
@@ -464,7 +694,7 @@ function visitorArt(modes,scene='auto'){
   const defs='<defs><linearGradient id="visitorSky" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+paper+'"/><stop offset="1" stop-color="#b0d8e8"/></linearGradient><linearGradient id="west"><stop stop-color="'+paper+'"/><stop offset="1" stop-color="'+paper+'" stop-opacity="0"/></linearGradient><clipPath id="vista"><path d="M0 275H360V86H800V382H0Z"/></clipPath></defs>';
   const sky=p('M360 102H800V300H360Z','url(#visitorSky)')+dot(535,has('flying')?234:205,has('flying')?51:65,'#ff7344')+
     line('M685 164h57m-3-9h40M406 199h101m-36 8h68m58 23h62',paper,4)+range+
-    (shore?beacon:scene==='mountains'?peaks:city)+p('M360 86H490V306H360Z','url(#west)');
+    (shore&&!railway?beacon:scene==='mountains'?peaks:city)+p('M360 86H490V306H360Z','url(#west)');
   const plane=has('flying')?'<g transform="translate(598 132) rotate(-13) scale(.91)">'+
     line('M-98-1H-190M-108 6H-156','#71a0bd',3)+p('M-61-6l-25-25h13l33 21H2l-43-40h16l62 40h36q11 0 23 10 6 7-31 8H37l-61 40h-17L1 8h-44l-26 11h-11l14-16-14-8Z',color('flying'))+
     p('M-1 9h29l-54 35h-9ZM-38-48h10L26-10H5ZM-5-33h21v7H-5ZM-5 24h21v7H-5Z')+
@@ -475,12 +705,23 @@ function visitorArt(modes,scene='auto'){
     p('M467 296h125l-25 6h-77zm23 13h79l-18 5h-50zm29 11h67l-41 5z','#ffd994')+
     line('M14 306h54m29 7h94m-57-12h101m-25 34h96m42-28h51m25 43h90m171-27h91m-167 12h96m-534 36h104m254-1h100m83-8h129',paper,3)+
     line('M76 352h43m169-27h50m300-22h41m38 10h47m-187 36h69','#27637e',3);
-  const train=at(715,286,land.length||water ? .77 : 1,
+  const bothTrains=has('rail')&&has('subway');
+  const railY=water?247:land.length?259:283;
+  const train=at(bothTrains?557:715,railY,bothTrains ? .5 : land.length||water ? .77 : 1,
     p('M-326-34H-16Q6-35 41-10q15 9-12 9h-355Z',paper)+
     p('M-326-28H-24v10h-302ZM-10-28Q6-31 30-13H9Z')+
     p('M-326-13H25l10 6h-361Z',color('rail'))+
     line('M-300-32v17m25-17v17m25-17v17m25-17v17m25-17v17m44-17v17m25-17v17m25-17v17m25-17v17m25-17v17',paper,3)+
-    line('M-178-33v31m-186 1H102M-286 1v20m117-20v20M-57 1v20',ink,5));
+    line('M-178-33v31m-186 1H102',ink,5));
+  const subwayCar=p('M-61-9V-41Q-61-48-54-48H53Q61-48 61-41V-9Z','#e1eef1')+
+    p('M-57-40H57v14H-57ZM-56-10H56v7H-56Z')+
+    line('M-60-20H60',color('subway'),7)+line('M-35-42v30m12-30v30m46-30v30m12-30v30','#aec6cb',4)+
+    line('M-7-40v14m14-14v14',paper,3)+dot(-41,-5,5)+dot(41,-5,5);
+  const subway=at(bothTrains?682:590,railY,bothTrains ? .78 : land.length||water ? .85 : 1,
+    line('M-128-20H120',ink,8)+at(-64,0,1,subwayCar)+at(64,0,1,subwayCar)+
+    (bothTrains?'':at(-192,0,1,subwayCar))+
+    p('M106-45H125v33h-19Z')+dot(116,-28,5,yellow)+
+    line((bothTrains?'M-135 2':'M-262 2')+'H139',ink,5));
   const tire=x=>dot(x,-13,13)+dot(x,-13,7,'#96c1ce')+dot(x,-13,3);
   const car=p('M-82-11v-18l12-23h65q12 2 38 20l33 6 10 8 1 9-18 2H-74Z',color('driving'))+
     p('M-70-32l7-15h18v15Zm31 0v-15h21v15Zm27 0v-15h7q7 0 29 15ZM-81-9h157v-4H-81Z')+
@@ -517,10 +758,16 @@ function visitorArt(modes,scene='auto'){
   const path=land.length>0;
   const lake=water||shore;
   const grass=snow?'#d5edf2':lake?'#4c8b75':scene==='city'?'#5a8a80':'#86aa70';
-  pieces.push(sky,plane,lake?sea:
+  pieces.push(sky,has('flying')?mark('flying',plane):plane,lake?sea:
     p('M0 306l80-12 83 3 74-11 67 4 87-9 86 13 179-2 144-20v117H0Z',grass)+
     p('M0 322q112-24 266-13t260-4l274-10v90H0Z',snow?'#a0cad8':'#346863'));
-  if(has('rail'))pieces.push(train);
+  if(railway){
+    const start=bothTrains?380:has('rail')?470:390;
+    pieces.push(line('M'+start+' '+railY+'H800'+[start+24,start+146,start+268].map(x=>
+      'M'+x+' '+railY+'V'+(water?294:305)).join(''),ink,4));
+  }
+  if(has('rail'))pieces.push(mark('rail',train));
+  if(has('subway'))pieces.push(mark('subway',subway));
   if(path){
     // Leave a stretch of open water behind the figures on the path.
     const edge=water?338:324;
@@ -528,23 +775,38 @@ function visitorArt(modes,scene='auto'){
       p('M0 '+(edge+2)+'H800V390H0Z',snow?'#e7f4f7':shore?'#f6deac':'#accacf'),
       line('M0 371h800',paper,3)+line('M35 377h138m233 0h188m37 0h78',snow?'#8abac8':'#7598a7',3));
   }
-  if(water){
-    const x=path?(land.length===3?490:606):260;
-    if(has('rowing'))pieces.push(at(x,path?324:348,path ? .58 : 1.05,row));
-    if(has('swimming'))pieces.push(at(has('rowing')?(path?286:604):x,path?318:346,path ? .8 : 1.42,swim));
+  // Give each figure its own stretch of shoreline. Fit wider vehicles and groups
+  // proportionally, keeping heads below the formula in the left half of the scene.
+  const sprites=[...land,...boats].map(kind=>{
+    const afloat=boats.includes(kind);
+    const [width,height]=(afloat?seaSizes:roadSizes)[kind];
+    const scale=afloat?(path?(kind==='rowing' ? .54 : .8):kind==='swimming' ? 1.42 : kind==='rowing' ? 1 : 1.18):1;
+    return {kind,afloat,height,scale,width:width*scale};
+  });
+  const occupied=sprites.reduce((t,s)=>t+s.width,0);
+  const packingScale=Math.min(1,754/(occupied+Math.max(0,sprites.length-1)*20));
+  const gap=(774-occupied*packingScale)/(sprites.length+1);
+  let left=13+gap;
+  for(const item of sprites){
+    const {kind,afloat,height,width}=item;
+    const x=sprites.length===1?(afloat&&height>70?462:260):left+width*packingScale/2;
+    const y=afloat?(path?322:351):365;
+    const ceiling=x-width*packingScale/2<360?277:railway?railY+10:afloat&&Math.abs(x-665)<85?271:200;
+    const scale=Math.min(item.scale*packingScale,(y-ceiling)/height);
+    const spriteColor=color(kind);
+    let art;
+    if(afloat){
+      art=kind==='rowing'?row:kind==='swimming'?swim:waterActivity(kind,spriteColor);
+    }else{
+      const figure=kind==='driving'?car:kind==='biking'?cycle:
+        roadActivity(kind,spriteColor)||recreationActivity(kind,spriteColor)||onFoot(kind,spriteColor);
+      const half=kind==='driving'?75:roadSizes[kind][0]*.47;
+      art=p('M-'+half+' 0L0-4 '+half+' 0 1 2Z','#668893')+figure;
+    }
+    pieces.push(mark(kind,at(x,y,scale,art)));
+    left+=width*packingScale+gap;
   }
-  if(path){
-    const positions=[[257],[190,477],[126,354,634],[115,328,488,674],[100,265,408,550,700],[92,241,369,488,609,728]][land.length-1];
-    land.forEach((kind,i)=>{
-      const art=kind==='driving'?car:kind==='biking'?cycle:onFoot(kind,color(kind));
-      const scale=[1,1,.92,.87,.82,.78][land.length-1]*(i===1&&land.length===2 ? .92 : 1);
-      const x=positions[i];
-      const k=scale*(water&&x>275&&kind!=='driving' ? .82 : 1);
-      const sceneWidth=kind==='driving'?149:kind==='biking'?110:80;
-      pieces.push(at(x,364,k,p('M-'+sceneWidth/2+' 0L0-4 '+sceneWidth/2+' 0 1 2Z','#668893')+art));
-    });
-  }
-  if(!water&&!path&&!has('rail')){
+  if(!water&&!path&&!railway){
     const track='M-8 352C172 285 259 380 409 332S634 335 807 320';
     pieces.push(line(track,paper,7),'<g stroke-dasharray="7 10">'+line(track,has('other')?color('other'):blue,4)+'</g>',
       dot(95,326,10,paper),dot(95,326,6),dot(559,312,12,paper),dot(559,312,8,red));
@@ -897,7 +1159,7 @@ function showPrompt(active){
   $('inputs').hidden=active;
   $('prompt-panel').hidden=!active;
   $('numbers-mode').hidden=!active;
-  $('prompt-mode').hidden=active;
+  if($('editor').open)$(active?'numbers-mode':'prompt-mode').focus({preventScroll:true});
   $('copy-status').textContent='';
   $('editor').scrollTop=0;
 }
