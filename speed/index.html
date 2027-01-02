@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<title>My average speed in 2026 · Kiran Kling</title>
+<title>Kiran’s average speed in 2026 · Kiran Kling</title>
 <meta name="description" content="I divided every mile I flew, drove, rowed, biked and walked by all 8,760 hours of 2026. Try it with your year.">
 <link rel="canonical" href="https://kiran.earth/speed/">
 <link rel="icon" href="../favicon-32x32.png">
-<meta property="og:title" content="My average speed in 2026">
+<meta property="og:title" content="Kiran’s average speed in 2026">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://kiran.earth/speed/">
 <meta property="og:description" content="I averaged a 6:07 mile for the whole year, including sleep. Try yours.">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="My average speed in 2026">
+<meta name="twitter:title" content="Kiran’s average speed in 2026">
 <meta name="twitter:image" content="https://kiran.earth/speed/preview.png">
 <meta name="twitter:creator" content="@kirankling">
 <meta name="twitter:image:alt" content="A rower on the bay, with a plane overhead. My average speed in 2026 was 9.8 mph. I averaged a 6:07 mile for the whole year.">
@@ -36,7 +36,7 @@ header,.actions,.formhead,.subhead,dialog footer,.result-line{display:flex;justi
 header,.actions,#msg{margin-inline:5%}
 header{padding:10px 0}
 .brand{font:700 32px/1.15 "Times New Roman",Times,serif;color:#000;text-decoration:none}
-#edit{display:block;width:90%;margin:0 auto;background:#dceef5;color:#143a53;padding:12px 16px;font-size:22px;font-weight:700;text-align:center;line-height:1.35;border-radius:7px}
+#edit{display:block;width:90%;margin:0 auto;background:#dceef5;color:#143a53;padding:12px 16px;font-size:22px;font-weight:700;text-align:center;line-height:1.35;border-radius:0}
 #edit:hover{background:#c8e3ee}
 .units{display:flex;align-items:center;font-size:14px}
 .units button{min-width:44px;border-radius:4px;color:var(--muted)}
@@ -53,12 +53,12 @@ header{padding:10px 0}
 .switch input:checked:before{transform:translateX(16px)}
 .switch:has(input:disabled){opacity:.55;cursor:default}
 .link{color:var(--blue)}
-.primary{background:#131d28;color:white;border-radius:5px;padding:10px 17px}
+.primary{background:#131d28;color:white;border-radius:0;padding:10px 17px}
 .primary:hover{background:var(--blue);color:white}
 #save{display:inline-flex;align-items:center;gap:6px}
 #msg{font-size:14px;color:var(--muted);margin-top:10px}
 #again{margin-inline:auto;color:var(--blue);text-decoration:underline;display:block}
-dialog{width:min(96vw,560px);scroll-padding-block:135px 102px;max-width:none;max-height:92vh;max-height:92dvh;color:var(--ink);background:var(--paper);padding:0 24px;border:1px solid #ccd1d5;border-radius:12px;overscroll-behavior:contain}
+dialog{width:min(96vw,560px);scroll-padding-block:135px 102px;max-width:none;max-height:92vh;max-height:92dvh;color:var(--ink);background:var(--paper);padding:0 24px;border:1px solid #ccd1d5;border-radius:0;overscroll-behavior:contain}
 dialog::backdrop{background:#0b1a2e80}
 body:has(dialog[open]){overflow:hidden}
 .editor-head,dialog footer{position:sticky;background:var(--paper);z-index:1}
@@ -66,10 +66,9 @@ body:has(dialog[open]){overflow:hidden}
 .formhead{padding-bottom:8px}
 .formhead h2{margin:0;font:700 28px "Times New Roman",Times,serif;letter-spacing:-.6px}
 #close{font-size:28px;line-height:1;min-width:44px;text-align:right}
-.choices{display:grid;grid-template-columns:1fr 1.15fr;padding:3px;background:#eef1f4;border-radius:8px;font-size:14px}
-.choices button{padding:0 5px;border-radius:6px}
-.choices button[aria-pressed=true]{background:var(--ink);color:white}
-.choices button:focus-visible{outline-offset:0}
+#numbers-mode,#prompt-mode{font-size:14px}
+#prompt-mode{display:block;margin:0 auto 8px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+#prompt-mode:hover,#numbers-mode:hover{text-decoration-thickness:2px}
 #prompt-intro{margin:12px 0 16px;font-size:15px}
 #prompt-text{border-left:3px solid var(--blue);padding:0 0 0 15px;margin:0 0 18px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 #prompt-panel footer{gap:10px;flex-wrap:nowrap}
@@ -78,11 +77,23 @@ body:has(dialog[open]){overflow:hidden}
 .subhead button{color:var(--blue);font-size:14px}
 form p{font-size:14px;color:var(--muted);margin-top:14px}
 form label{font-size:14px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0}
-form input,form select{border:1px solid #b1bbc4;border-radius:5px;background:white;width:100%;min-width:0;min-height:44px;padding:6px 9px;font-size:16px;color:var(--ink)}
+form input,form select{border:1px solid #b1bbc4;border-radius:0;background:white;width:100%;min-width:0;min-height:44px;padding:6px 9px;font-size:16px;color:var(--ink)}
 form select{cursor:pointer;text-overflow:ellipsis}
 form input[aria-invalid=true]{border:2px solid #a92f13}
-.identity{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;margin-top:12px}
-.landscape{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-top:12px}
+.identity{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:12px;margin:4px 0 18px}
+#inputs{--grid:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) 36px}
+.columns,#inputs:not(.expanded) .activity.basic{display:grid;grid-template-columns:var(--grid);gap:6px;align-items:center}
+.columns{margin-bottom:5px;font-size:14px;font-weight:500}
+.columns span:not(:first-child){text-align:right;padding-right:9px}
+#inputs.expanded .columns{display:none}
+#inputs:not(.expanded) .activity.basic{padding:0 0 8px;border:none}
+#inputs:not(.expanded) .basic :is(.activity-line,.fields){display:contents}
+#inputs:not(.expanded) .basic .fields label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#inputs:not(.expanded) .basic :is(.dot,.method){display:none}
+#inputs:not(.expanded) .basic .remove{grid-column:4;grid-row:1;width:100%}
+#inputs:not(.expanded) .basic .activity-name{grid-column:1;grid-row:1}
+#inputs:not(.expanded) .basic .fields input{text-align:right;appearance:textfield}
+.fields input::-webkit-inner-spin-button{appearance:none}
 .activity{margin:0;padding:15px 0 17px;border-top:1px solid var(--rule)}
 .activity-line{display:flex;align-items:center;gap:8px;margin-bottom:9px}
 .activity-name{font-weight:650;flex:1}
@@ -98,7 +109,14 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 .result-line{width:100%;font-size:16px;gap:6px;flex-wrap:wrap}
 #live{font-variant-numeric:tabular-nums}
 #add{font-size:14px}
-#apply:disabled{opacity:.55}
+#apply{font-size:17px;min-width:55%;background:#143a53}
+#apply:disabled{background:#e8edf0;color:#566978;cursor:default}
+#live{font-size:20px;color:#143a53;font-weight:700}
+.subhead{margin-bottom:4px}
+#options{font-weight:500}
+#extras{border-top:1px solid var(--rule)}
+#inputs footer{padding:14px 0 4px}
+
 @media(max-width:570px){
  header{padding:5px 0 9px}
  #edit{font-size:20px}
@@ -110,18 +128,17 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
  .switch input:checked:before{transform:translateX(12px)}
  dialog{padding:0 15px}
  .identity{grid-template-columns:minmax(0,1fr) 108px;gap:8px}
- .fields{gap:8px}
- .choices{font-size:14px}
+ .expanded .fields{gap:8px}
  .result-line{font-size:15px}
 }
 @media(max-width:370px){
  .brand{font-size:27px}
- .choices{font-size:13px}
  .formhead h2{font-size:24px}
  .actions{font-size:13px}
  .units button{min-width:32px}
- .fields input{padding-inline:5px}
- .landscape{gap:6px}
+ #inputs{--grid:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.8fr) 30px}
+ .fields input,.activity-name{padding-inline:5px}
+ .columns span:not(:first-child){padding-right:5px}
  .identity{grid-template-columns:minmax(0,1fr) 98px}
  #prompt-panel footer{flex-direction:column}
  #copy-prompt{width:100%;justify-content:center}
@@ -131,6 +148,25 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 }
 @media(max-height:500px){.editor-head{position:relative}.formhead{padding:0}.editor-head{padding-top:0}dialog{scroll-padding-top:10px}dialog footer{padding:4px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{border-bottom:1px solid #c9d3d9;gap:14px;padding:6px 0}
+.units{margin-left:auto}
+#save{font-size:14px;gap:4px;color:#153951}
+#skyline{width:100%;display:block;overflow:hidden}
+#poster{overflow:hidden}
+#edit{margin:10px auto 6px;font-weight:650}
+#compare{width:90%;margin:4px auto 0;display:flex;gap:0}
+#compare button{width:50%;color:#4d6375;font-size:15px;font-weight:450;line-height:1.35;padding:9px 0 10px;border-bottom:2px solid #d9e2e8}
+#compare b{display:block;font-size:21px;color:inherit;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#compare [aria-pressed="true"]{border-color:#143a53;color:#112c42}
+#compare [aria-pressed="false"]:hover{background:#f0f7fa}
+@media(max-width:380px){
+ .brand{font-size:25px}
+ header{gap:8px}
+ .units button{min-width:30px}
+ #compare button{font-size:14px}
+ #compare b{font-size:18px}
+}
+@media(max-width:345px){#save{font-size:0;width:32px;justify-content:center}}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="a6c9dea4-1780-4ec6-bed4-e168abbb9580"
             data-domains="kiran.earth,www.kiran.earth" data-do-not-track="true"
@@ -139,16 +175,19 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 <body>
 <main class="reader">
 <header>
-  <a class="brand" href="../index.html">Kiran.Earth</a>
+  <a class="brand" href="https://kiran.earth/">Kiran.Earth</a>
   <div class="units" role="group" aria-label="Distance units"><button id="mi" aria-pressed="true">mi</button><span aria-hidden="true">/</span><button id="km" aria-pressed="false">km</button></div>
+<button id="save" aria-label="Save image"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Save</button>
 </header>
+<svg viewBox="0 0 800 447" id="skyline" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#artwork"/></svg>
 <button class="primary" id="edit" aria-haspopup="dialog">Try yours →</button>
-<h1 class="sr" id="heading">My average speed in 2026</h1>
-<noscript><style>#poster,.units,.actions,#edit{display:none}</style><h2>My average speed in 2026</h2><p>I covered about 85,959 miles in 8,760 hours. I averaged a 6:07 mile for the whole year. Enable JavaScript to try the calculator.</p></noscript>
-<div class="actions">
-  <label class="switch"><input id="fly" type="checkbox" role="switch" checked>Include flights</label>
-  <button id="save"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 11v5h14v-5"/></svg>Save image</button>
+<h1 class="sr" id="heading">Kiran’s average speed in 2026</h1>
+<noscript><style>#poster,.units,#compare,#save,#skyline,#edit{display:none}</style><h2>Kiran’s average speed in 2026</h2><p>I covered about 85,959 miles in 8,760 hours. I averaged a 6:07 mile for the whole year. Enable JavaScript to try the calculator.</p></noscript>
+<div id="compare" role="group" aria-label="Count flights">
+  <button id="air">With flights <b></b></button>
+  <button id="land">Without flights <b></b></button>
 </div>
+<label hidden><input id="fly" type="checkbox" checked>Include flights</label>
 <p id="msg" hidden role="status"></p>
 <button id="again" hidden>Back to Kiran’s year</button>
 <figure>
@@ -159,34 +198,30 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 <dialog id="editor" aria-labelledby="formtitle">
 <div class="editor-head">
 <div class="formhead"><h2 id="formtitle">Your year in motion</h2><button type="button" id="close" aria-label="Cancel edits">×</button></div>
-<div class="choices" role="group" aria-label="How to calculate your year">
-  <button type="button" id="numbers-mode" aria-pressed="true" aria-controls="inputs">Enter your numbers</button>
-  <button type="button" id="prompt-mode" aria-pressed="false" aria-controls="prompt-panel">Claude Code or Codex</button>
-</div>
+<button type="button" class="link" id="numbers-mode" aria-controls="inputs" hidden>← Enter your numbers</button>
 </div>
 <form id="inputs" autocomplete="off" novalidate>
   <div class="identity">
-    <label>Name on graphic<input type="text" id="person" maxlength="36" placeholder="Name or nickname" autocomplete="off"></label>
+    <label>Name<input type="text" id="person" maxlength="36" autocomplete="given-name"></label>
     <label>Units<select id="edit-units"><option value="mi">Miles</option><option value="km">Kilometers</option></select></label>
   </div>
-  <label class="landscape">Illustration<select id="scene">
-    <option value="auto">Auto · my activities</option>
-    <option value="city">City</option>
-    <option value="coast">Coast</option>
-    <option value="mountains">Mountains</option>
-  </select></label>
-  <p id="hint">Start with Kiran’s estimates or clear them. Rename any activity, then choose how to count it.</p>
   <p id="flight-note" hidden>Flights are off. Editing a flight turns them back on.</p>
+  <div class="columns" aria-hidden="true"><span>Activity</span><span id="distance-unit">Miles</span><span>Hours</span></div>
+  <div id="fields"></div>
   <div class="subhead">
+    <button type="button" id="add" class="link">+ Add activity</button>
+    <button type="button" id="options" aria-expanded="false" aria-controls="fields extras">More options</button>
+  </div>
+  <div class="subhead" id="extras" hidden>
     <button type="button" id="clear">Clear numbers</button>
     <button type="button" id="defaults">Use Kiran’s numbers</button>
   </div>
-  <div id="fields"></div>
   <footer>
     <p id="problem" role="alert" hidden></p>
-    <div class="result-line"><strong id="live" aria-live="polite"></strong><button type="button" id="add" class="link">+ Add activity</button><button class="primary" id="apply">See my year →</button></div>
+    <div class="result-line"><strong id="live" aria-live="polite"></strong><button class="primary" id="apply">See my year →</button></div>
   </footer>
 </form>
+<button id="prompt-mode" class="link" type="button" aria-controls="prompt-panel">Get the Claude Code or Codex prompt ↗</button>
 <datalist id="activities">
   <option>Flying</option><option>Driving</option><option>Walking</option><option>Running</option><option>Biking</option><option>Train</option><option>Subway</option><option>Hiking</option><option>Swimming</option><option>Skiing</option><option>Rowing</option>
 </datalist>
@@ -194,7 +229,7 @@ dialog footer{bottom:0;padding:12px 0;border-top:1px solid var(--rule);flex-wrap
 <p id="prompt-intro">Paste this into Claude Code or Codex to build your own page. The prompt contains no calculator entries.</p>
 <div id="prompt-text">How fast did I go in <span id="prompt-year">2026</span>, including the time I spent asleep? Build me a phone-friendly page inspired by https://kiran.earth/speed/ using my own data.
 
-Ask for my name or nickname, how I spent my time, and which records I want you to use. Check approved sources like flight logs, calendars and fitness exports. Include everyday travel, sports and adventures. Ask for estimates where records are missing, label the estimates, skip canceled trips and count each journey once.
+Ask for my name, how I spent my time, and which records I want you to use. Check approved sources like flight logs, calendars and fitness exports. Include everyday travel, sports and adventures. Ask for estimates where records are missing, label the estimates, skip canceled trips and count each journey once.
 
 Total the distance and time for each activity. My annual speed is total distance divided by <span id="prompt-hours">8,760</span> hours. Also divide by hours in motion to get my moving average. Show each activity’s speed and how much it contributed to my annual average.
 
@@ -202,7 +237,7 @@ Express my annual average as a running split on the graphic, in minutes and seco
 
 Make a personalized graphic with my name and an original illustration of the activities, interests and places that defined my year. Go beyond the commute. Use a Sankey diagram with colored ribbons connecting each activity’s share of moving time to its share of distance. Make the whole graphic downloadable as a PNG.
 
-Center a large, prominent “Try yours” button near the top of the page. Ask readers for a name or nickname to put on their graphic. Let them add, rename or remove activities and enter yearly totals or a typical routine, like minutes per day or distance per trip. Update their average as they type. Let them switch units and include or exclude flights.
+Center a large, prominent “Try yours” button near the top of the page. Ask readers for their name. Pick the illustration automatically from their activities. Let them add, rename or remove activities and enter yearly totals or a typical routine, like minutes per day or distance per trip. Update their average as they type. Let them switch units and include or exclude flights.
 
 When they choose “See my year,” redraw the illustration and Sankey diagram around their activities. Keep all controls above the graphic and end the page with the chart. Let them edit their result and save it as an image. Keep their entries in the browser.
 
@@ -513,7 +548,7 @@ function label(x,y,text,size,attrs='',align='start',color=ink){
   return `<text x="${x}" y="${y}" font-size="${size}" text-anchor="${align}" fill="${color}" ${attrs}>${esc(text)}</text>`;
 }
 function titleFor(withAir){
-  const who=data.name?data.name+'’s':'My';
+  const who=data===original?'Kiran’s':data.name?data.name+'’s':'My';
   return who+(withAir?' average speed in '+data.year:' '+data.year+' without flights');
 }
 // Use total elapsed time, including sleep, and the unrounded distance in the selected unit.
@@ -563,15 +598,19 @@ function ribbons(s){
   let top=40,bottom=40,shapes='',names='';
   for(const m of s.modes){
     const p=m.hours/s.hours,q=m.dist/s.dist,w=p*720,v=q*720;
-    shapes+=`<path d="M${top} 468 C${top} 522 ${bottom} 488 ${bottom} 542 H${bottom+v} C${bottom+v} 488 ${top+w} 522 ${top+w} 468Z" fill="${m.color}" fill-opacity=".43"/>
-      <rect x="${top}" y="426" width="${w}" height="42" fill="${m.color}"/>
-      <rect x="${bottom}" y="542" width="${v}" height="42" fill="${m.color}"/>`;
+    shapes+=`<path d="M${top} 492 C${top} 578 ${bottom} 524 ${bottom} 610 H${bottom+v} C${bottom+v} 524 ${top+w} 578 ${top+w} 492Z" fill="${m.color}" fill-opacity=".43"/>
+      <rect x="${top}" y="426" width="${w}" height="66" fill="${m.color}"/>
+      <rect x="${bottom}" y="610" width="${v}" height="66" fill="${m.color}"/>`;
     const band=(x,y,width,share)=>{
-      const suffix=fmt(100*share)+'%', full=m.name+' '+suffix;
-      if(width<widthOf(suffix,24)+12)return '';
-      return label(x+width/2,y,width>widthOf(full,24)+20?full:suffix,24,bold,'middle',m.color===yellow?ink:'white');
+      const pct=fmt(100*share)+'%',full=m.name+' '+pct,color=m.color===yellow?ink:'white';
+      const center=(line,dy,sz)=>label(x+width/2,y+dy,line,sz,bold,'middle',color);
+      if(width>widthOf(full,28)+24)return center(full,10,28);
+      if(width>widthOf(m.name,22)+6&&width>widthOf(pct,24)+8)
+        return center(m.name,-4,22)+center(pct,22,25);
+      if(width>widthOf(pct,23)+7)return center(pct,9,23);
+      return '';
     };
-    names+=band(top,455,w,p)+band(bottom,571,v,q);
+    names+=band(top,459,w,p)+band(bottom,643,v,q);
     top+=w;bottom+=v;
   }
   return shapes+names;
@@ -590,14 +629,14 @@ function nameLines(name){
   return best;
 }
 function table(s){
-  let txt='',y=730;
+  let txt='',y=896;
   const columns=[['ACTIVITY',40],['HOURS',339],[metric?'KM':'MILES',492],[speed().toUpperCase(),609],['+ '+speed().toUpperCase(),760]];
-  columns.forEach(([text,x],i)=>{txt+=label(x,715,text,23,bold+' letter-spacing=".8"',i?'end':'start')});
+  columns.forEach(([text,x],i)=>{txt+=label(x,874,text,23,bold+' letter-spacing=".8"',i?'end':'start')});
   for(const m of s.modes){
     const lines=nameLines(m.name);
-    const step=lines.length===2?64:s.modes.length<5?56:44;
+    const step=lines.length===2?78:64;
     const center=y+step/2;
-    txt+=`<path d="M40 ${y}H760" stroke="#c0c7c4" stroke-width="1.4"/><circle cx="53" cy="${center}" r="12" fill="${m.color}"/>`;
+    txt+=`<path d="M40 ${y}H760" stroke="#d2dce0" stroke-width="1.4"/><circle cx="53" cy="${center}" r="11" fill="${m.color}"/>`;
     const fontSize=Math.min(...lines.map(n=>fit(n,154,lines.length>1?23:28)));
     lines.forEach((line,i)=>{txt+=label(81,center+fontSize*.35+(i-(lines.length-1)/2)*24,line,fontSize,bold)});
     const velocity=m.dist/m.hours,added=m.dist/s.yearHours,rounded=n=>n<.5?'<1':fmt(n);
@@ -608,8 +647,8 @@ function table(s){
     });
     y+=step;
   }
-  if(!s.modes.length){txt+=label(400,770,'Edit your numbers to add a trip.',28,'','middle');y+=64}
-  return {txt,height:Math.max(824,y+50)};
+  if(!s.modes.length){txt+=label(400,950,'Edit your numbers to add a trip.',28,'','middle');y+=64}
+  return {txt,height:Math.max(998,y+54)};
 }
 function poster(s,withAir){
   const {txt,height}=table(s);
@@ -624,10 +663,10 @@ function poster(s,withAir){
   const credit=data===original?'Kiran Kling  /  2026 estimate':data.year+' estimate';
   return `<title id="graphic-title">${esc(titleFor(withAir)+' · '+t)}</title><desc id="graphic-desc">${esc(desc)}</desc>
     <rect width="800" height="${height}" fill="${paper}"/><g font-family="${type}" style="font-variant-numeric:tabular-nums">`+
-    headline(s,withAir)+
-    '<g transform="translate(0 56)">'+
-    label(40,416,'Time moving',27,bold)+label(760,416,s.hours?fmt(s.hours)+' h at '+rate(s.moving)+' '+speed():'0 h',27,'','end')+
-    ribbons(s)+label(40,617,'Distance',27,bold)+label(760,617,fmt(s.dist)+' '+unit(),27,'','end')+
+    '<g id="artwork">'+headline(s,withAir)+'</g>'+
+    '<g transform="translate(0 90)">'+
+    label(40,408,'Time moving',30,bold)+label(760,408,s.hours?fmt(s.hours)+' h at '+rate(s.moving)+' '+speed():'0 h',27,'','end')+
+    ribbons(s)+label(40,716,'Distance',30,bold)+label(760,716,fmt(s.dist)+' '+unit(),27,'','end')+
     '</g>'+txt+'<g class="export-credit">'+label(40,height-16,'kiran.earth/speed',23,serif+' font-style="italic"')+
     label(760,height-16,credit,21,'','end')+'</g></g>';
 }
@@ -636,15 +675,23 @@ function draw(){
   const all=compute(data),hasAir=all.modes.some(m=>m.kind==='flying');
   const withAir=$('fly').checked||!hasAir,s=withAir?all:compute(data,false);
   $('poster').innerHTML=poster(s,withAir);
+  const bounds=$('poster').viewBox.baseVal;
+  bounds.y=447;bounds.height-=447;
+  $('compare').hidden=!hasAir;
+  $('air').setAttribute('aria-pressed',withAir);
+  $('land').setAttribute('aria-pressed',!withAir);
+  $('air').querySelector('b').textContent=rate(all.annual)+' '+speed();
+  $('land').querySelector('b').textContent=rate(compute(data,false).annual)+' '+speed();
   $('fly').disabled=!hasAir;
-  $('fly').parentElement.hidden=!hasAir;
+
   $('mi').setAttribute('aria-pressed',!metric);
   $('km').setAttribute('aria-pressed',metric);
   $('again').hidden=!custom;
   $('msg').hidden=true;
   $('edit').textContent=custom?'Edit yours →':'Try yours →';
 }
-$('fly').onchange=draw;
+$('air').onclick=()=>{$('fly').checked=true;draw()};
+$('land').onclick=()=>{$('fly').checked=false;draw()};
 $('mi').onclick=()=>{metric=false;draw()};
 $('km').onclick=()=>{metric=true;draw()};
 $('again').onclick=()=>{data=original;$('fly').checked=true;draw();window.scrollTo(0,0)};
@@ -667,7 +714,9 @@ function exportPNG(svg,width,height){
 }
 $('save').onclick=async()=>{
   const copy=$('poster').cloneNode(true);
-  const height=2*copy.viewBox.baseVal.height;
+  const bounds=copy.viewBox.baseVal;
+  bounds.height+=bounds.y;bounds.y=0;
+  const height=2*bounds.height;
   copy.setAttribute('width','1600');copy.setAttribute('height',height);
   try{
     const png=await exportPNG(new XMLSerializer().serializeToString(copy),1600,height);
@@ -683,20 +732,30 @@ $('save').onclick=async()=>{
 };
 // Edits remain in memory until the visitor applies them. Switching tabs never resets the draft.
 let draft,draftAir,draftMetric;
+function blankRows(){
+  return ['Walking','Driving','Flying'].map((name,i)=>({name,method:'total',color:[yellow,red,blue][i],values:[0,0]}));
+}
+function setOptions(show){
+  $('inputs').classList.toggle('expanded',show);
+  $('options').setAttribute('aria-expanded',show);
+  $('options').textContent=show?'Fewer options':'More options';
+  $('extras').hidden=!show;
+}
+$('options').onclick=()=>setOptions($('extras').hidden);
 const scaleFor=label=>draftMetric&&/\bmi\b|mph/i.test(label)?KM:1;
 function inputLabel(label){
   return draftMetric?label.replace(/\bmi\b/ig,'km').replace('mph','km/h'):label;
 }
 function rowElement(row,i){
   const box=document.createElement('div');
-  box.className='activity';box.dataset.index=i;
+  box.className='activity'+(row.method==='total'?' basic':'');box.dataset.index=i;
   box.setAttribute('role','group');
   box.setAttribute('aria-label','Activity '+(i+1));
   const method=methods[row.method];
   let j=0;
   const groups=method.fields.map(group=>'<div class="fields" style="--cols:'+group.length+'">'+group.map(label=>{
     const k=j++,value=+(row.values[k]*scaleFor(label)).toFixed(2);
-    return '<label>'+inputLabel(label)+'<input data-field="'+k+'" type="number" min="0" step="any" inputmode="decimal" value="'+(value||'')+'" placeholder="0"></label>';
+    return '<label><span>'+inputLabel(label)+'</span><input data-field="'+k+'" type="number" min="0" step="any" inputmode="decimal" value="'+(value||'')+'" placeholder="0"></label>';
   }).join('')+'</div>').join('');
   box.innerHTML=`<div class="activity-line">
     <span class="dot" style="background:${row.color}"></span>
@@ -711,11 +770,13 @@ function rowElement(row,i){
 }
 function removeLabel(box,row,i){
   const label='Remove '+(row.name.trim()||'activity '+(i+1));
+  box.setAttribute('aria-label',row.name.trim()||'Activity '+(i+1));
   const btn=box.querySelector('.remove');
   btn.setAttribute('aria-label',label);
   btn.title=label;
 }
 function renderRows(){
+  $('distance-unit').textContent=draftMetric?'Km':'Miles';
   $('fields').replaceChildren(...draft.rows.map(rowElement));
   validate();
 }
@@ -730,7 +791,9 @@ function validate(){
     for(const fieldGroup of groups){
       const values=v.slice(start,start+fieldGroup.length);
       const active=['daily','speed'].includes(row.method)?values[0]>0:values.some(n=>n>0);
-      if(active&&!values.every(n=>n>0))message||='Complete the distance and time or speed for '+label+'.';
+      if(active&&!values.every(n=>n>0)){
+        message||='Enter '+inputLabel(fieldGroup[values.findIndex(n=>!(n>0))]).toLowerCase()+' for '+label+'.';
+      }
       start+=fieldGroup.length;
     }
     if(bad||v.some(n=>!Number.isFinite(n)||n<0))message='Enter positive numbers or zero for '+label+'.';
@@ -753,7 +816,6 @@ function loadExample(empty){
   draft.rows=empty?draft.rows.map(row=>({...row,values:row.values.map(()=>0)})):structuredClone(original.rows);
   draftAir=true;
   renderRows();
-  $('hint').textContent=empty?'Your activities are still here. Fill in the ones you want to count.':'Kiran’s estimates are loaded. Edit any number or activity to make it yours.';
 }
 function focusRow(index,field){
   const box=$('fields').children[index];
@@ -816,8 +878,8 @@ function showPrompt(active){
   if(selection && $('prompt-text').contains(selection.anchorNode))selection.removeAllRanges();
   $('inputs').hidden=active;
   $('prompt-panel').hidden=!active;
-  $('numbers-mode').setAttribute('aria-pressed',!active);
-  $('prompt-mode').setAttribute('aria-pressed',active);
+  $('numbers-mode').hidden=!active;
+  $('prompt-mode').hidden=active;
   $('copy-status').textContent='';
   $('editor').scrollTop=0;
 }
@@ -842,18 +904,13 @@ function openEditor(){
   showPrompt(false);
   draft=structuredClone(data);
   draft.year=visitorYear;
-  // Give people following the direct calculator link a quick start with empty totals.
-  const quickStart=data===original&&location.hash==='#try';
-  if(quickStart)draft.rows=['Walking','Driving','Flying'].map((name,i)=>({name,method:'total',color:[yellow,red,blue][i],values:[0,0]}));
+  if(data===original)draft.rows=blankRows();
   draftAir=$('fly').checked||$('fly').disabled;
   draftMetric=metric;
-  $('formtitle').textContent='Your '+visitorYear+' in motion';
+  $('formtitle').textContent='Your '+visitorYear;
   $('person').value=draft.name;
-  $('scene').value=draft.scene;
   $('edit-units').value=metric?'km':'mi';
-  $('hint').textContent=quickStart?'Fill in the activities you do. Rename or add any others. Leave unused ones blank.':data===original
-    ?'Start with Kiran’s estimates or clear them. Rename any activity and choose how to count it.'
-    :'Rename, add or remove activities. Your numbers stay on this device.';
+  setOptions(draft.rows.some(row=>row.method!=='total'));
   renderRows();
   $('editor').showModal();
   $('editor').scrollTop=0;
@@ -864,7 +921,7 @@ $('inputs').onsubmit=event=>{
   event.preventDefault();
   if(!validate())return;
   draft.name=$('person').value.trim();
-  draft.scene=$('scene').value;
+  draft.scene='auto';
   data=draft;
   metric=draftMetric;
   $('fly').checked=draftAir;
